@@ -303,7 +303,8 @@ exports.addrecommend=((...addreco)=>{
 
 exports.viewrecommended=((req,res)=>{
   return new Promise((resolve,reject)=>{
-  conn.query("select m.title,m.poster_url,m.trailer_url,m.movie_url from ratings r join movies m on r.mid=m.mid join recommendations re on re.mid=m.mid group by r.mid having count(r.rating)>=4 and avg(r.rating)>=4",(err,result)=>{
+  const sql="select m.title,m.poster_url,m.trailer_url,m.movie_url from movies m join (select mid, count(rating) as rating_count, avg(rating) as avg_rating from ratings group by mid having count(rating)>=4 and avg(rating)>=4) rr on rr.mid=m.mid where exists (select 1 from recommendations re where re.mid=m.mid) order by rr.avg_rating desc, rr.rating_count desc, m.mid desc";
+  conn.query(sql,(err,result)=>{
   if(err)
   {
     reject(err);
