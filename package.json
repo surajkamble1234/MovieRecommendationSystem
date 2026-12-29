@@ -7,6 +7,9 @@
     "start": "node index.js",
     "test": "node --test tests/stage6-backend-error-handling.test.js tests/stage7-admin-dashboard.test.js"
   },
+  "engines": {
+    "node": ">=22 <23"
+  },
   "author": "Vishal,Shreeharsh,Suraj",
   "license": "ISC",
   "dependencies": {
