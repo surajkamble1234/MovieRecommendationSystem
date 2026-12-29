@@ -49,6 +49,16 @@
         <p>
           Movies you have saved for later in one place. Open a trailer, follow a movie link, or remove a title when you no longer need it here.
         </p>
+        <div class="user-hero-actions user-watchlist-hero-actions">
+          <a href="/userviewmove" class="user-btn user-btn-primary">
+            Browse Movies
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </a>
+          <a href="/viewrecommended" class="user-btn user-btn-outline">Recommendations</a>
+        </div>
       </div>
       <div class="user-watchlist-hero-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
@@ -64,6 +74,12 @@
           <span class="mg-eyebrow">Your Collection</span>
           <h2 id="watchlist-list-title">Saved Movies</h2>
         </div>
+        <% if (!loadFailed) { %>
+          <p class="user-watchlist-count" aria-label="<%= watchlist.length %> saved movies">
+            <span class="user-watchlist-count-dot" aria-hidden="true"></span>
+            <%= watchlist.length %> <%= watchlist.length === 1 ? "movie" : "movies" %>
+          </p>
+        <% } %>
       </div>
 
       <div class="user-movies-grid user-watchlist-grid">

@@ -61,11 +61,23 @@
 
   <main class="user-main" id="main-content">
     <section class="user-movies-hero" aria-labelledby="movies-title">
-      <span class="mg-eyebrow">Movie Library</span>
-      <h1 id="movies-title">Explore Movies</h1>
-      <p>
-        Browse the MovieGyan collection, search by title or genre, and open a trailer, watch a film, rate and review it, or add it to your watchlist.
-      </p>
+      <div class="user-movies-hero-copy">
+        <span class="mg-eyebrow">Movie Library</span>
+        <h1 id="movies-title">Explore Movies</h1>
+        <p>
+          Browse the MovieGyan collection, search by title or genre, and open a trailer, watch a film, rate and review it, or add it to your watchlist.
+        </p>
+        <div class="user-hero-actions user-movies-hero-actions">
+          <a href="/viewrecommended" class="user-btn user-btn-primary">
+            Recommendations
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </a>
+          <a href="/mywatchlist" class="user-btn user-btn-outline">My Watchlist</a>
+        </div>
+      </div>
     </section>
 
     <section class="user-movies-toolbar" aria-label="Search and filter movies">

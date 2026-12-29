@@ -18,6 +18,7 @@ router.get("/updateuser",adminctrl.updateuser);
 router.post("/finaluserupdate",adminctrl.finalupdateuser);
 //admin login
 router.get("/adminlogin",adminctrl.adminlogin);
+router.get("/adminlogout",adminctrl.adminlogout);
 router.post("/validadminn",adminctrl.validadmin);
 router.get("/useradminview",adminctrl.viewuseradmin);
 router.get("/adminusers",adminctrl.viewadminusers);

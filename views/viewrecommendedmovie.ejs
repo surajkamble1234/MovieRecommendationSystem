@@ -49,6 +49,16 @@
         <p>
           These are shared popular recommendations from across MovieGyan, not personalized suggestions. They bring together movies that users have rated highly and chosen to recommend.
         </p>
+        <div class="user-hero-actions user-recommendations-hero-actions">
+          <a href="/userviewmove" class="user-btn user-btn-primary">
+            Browse Movies
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </a>
+          <a href="/mywatchlist" class="user-btn user-btn-outline">My Watchlist</a>
+        </div>
       </div>
       <div class="user-recommendations-hero-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
@@ -63,6 +73,12 @@
           <span class="mg-eyebrow">Shared Library</span>
           <h2 id="recommendations-list-title">Recommended Movies</h2>
         </div>
+        <% if (!loadFailed) { %>
+          <p class="user-recommendations-count" aria-label="<%= recommendations.length %> recommended movies">
+            <span class="user-recommendations-count-dot" aria-hidden="true"></span>
+            <%= recommendations.length %> <%= recommendations.length === 1 ? "pick" : "picks" %>
+          </p>
+        <% } %>
       </div>
 
       <div class="user-movies-grid user-recommendations-grid">

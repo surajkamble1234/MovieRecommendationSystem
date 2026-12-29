@@ -1,5 +1,11 @@
-let dotenv=require("dotenv");
-    dotenv.config();
+const path=require("path");
+const dotenv=require("dotenv");
+
+const isProduction=process.env.NODE_ENV==="production";
+dotenv.config({
+  path:path.join(__dirname,".env"),
+  override:!isProduction
+});
 
 let mysql=require("mysql2");
 
@@ -19,12 +25,15 @@ if(process.env.DB_SSL==="true"){
 
 let conn=mysql.createConnection(dbConfig);
 
-conn.connect((err)=>{
-  if(err){
-    console.log("some problem :"+err);
-  }else{
-    console.log("database is connected....");
-  }
-});
+if(process.env.MOVIEGYAN_SKIP_DB_CONNECT!=="true"){
+  conn.connect((err)=>{
+    if(err){
+      console.log("some problem :"+err);
+    }else{
+      console.log("database is connected....");
+    }
+  });
+}
 
 module.exports=conn;
+module.exports.dbConfig=dbConfig;

@@ -1,130 +1,109 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Watchlist Form</title>
-
-  <!-- Bootstrap 4 CSS -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css"
-    integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO"
-    crossorigin="anonymous">
-
-  <style>
-    html, body {
-      height: 100%;
-      margin: 0;
-      background-color: #f8f9fa;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    .sidebar {
-      width: 220px;
-      background-color: #343a40;
-      color: white;
-      height: 100vh;
-      padding: 20px 15px;
-      position: sticky;
-      top: 0;
-      flex-shrink: 0;
-    }
-
-    .sidebar h4 {
-      text-align: center;
-      margin-bottom: 30px;
-      font-weight: bold;
-    }
-
-    .sidebar a {
-      color: #ffffff;
-      display: block;
-      padding: 10px 0;
-      text-decoration: none;
-      font-size: 15px;
-    }
-
-    .sidebar a:hover {
-      color: #ffc107;
-    }
-
-    .main-content {
-      padding: 2rem;
-      flex-grow: 1;
-    }
-
-    .form-container {
-      background-color: #ffffff;
-      padding: 30px;
-      border-radius: 12px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-      max-width: 600px;
-      margin: auto;
-    }
-
-    .form-container h2 {
-      text-align: center;
-      margin-bottom: 25px;
-      font-weight: bold;
-      color: #333;
-    }
-
-    .btn-primary {
-      width: 100%;
-      font-weight: bold;
-    }
-
-    .form-check-label {
-      font-size: 0.95rem;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watchlist Form | MovieGyan</title>
+  <meta name="description" content="Save a movie to your MovieGyan watchlist.">
+  <link rel="stylesheet" href="/moviegyan.css">
+  <link rel="stylesheet" href="/user.css">
 </head>
 
-<body>
-  <div class="d-flex">
-    <!-- Sidebar -->
-     <div class="sidebar d-none d-md-block">
-      <h4 class="text-white mb-3 ps-3">🎬 User Dashboard</h4>
-      <hr style="border-color: #555;" />
-      <ul class="nav flex-column">
-        <li class="nav-item"><a href="/" class="nav-link active"><i class="bi bi-house-door me-2"></i>Home</a></li>
-        <li class="nav-item"><a href="/userviewmove" class="nav-link"><i class="bi bi-film me-2"></i>View Movies</a></li>
-        <li class="nav-item"><a href="/viewrecommended" class="nav-link"><i class="bi bi-star-fill me-2"></i>Recommendation</a></li>
-        <li class="nav-item"><a href="/mywatchlist" class="nav-link"><i class="bi bi-bookmark-check me-2"></i>My Watchlist</a></li>
-        <li class="nav-item"><a href="/" class="nav-link"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
-      </ul>
+<body class="user-page">
+  <a class="user-skip-link" href="#main-content">Skip to content</a>
+
+  <header class="user-navbar">
+    <div class="user-navbar-inner">
+      <a class="user-brand" href="/dashboard">
+        <img src="/img/moviegyan.png" alt="MovieGyan logo" class="user-brand-logo">
+        <span>Movie<span class="user-brand-accent">Gyan</span></span>
+      </a>
+      <button type="button" class="user-menu-toggle" aria-label="Open menu" aria-controls="userNavLinks" aria-expanded="false" data-user-menu-toggle>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+      <nav class="user-nav-links" id="userNavLinks" aria-label="User navigation" data-user-nav-links>
+        <a href="/dashboard" class="user-nav-link">Dashboard</a>
+        <a href="/userviewmove" class="user-nav-link">Movies</a>
+        <a href="/viewrecommended" class="user-nav-link">Recommendations</a>
+        <a href="/mywatchlist" class="user-nav-link active" aria-current="page">My Watchlist</a>
+        <a href="/" class="user-nav-link user-nav-logout">Logout</a>
+      </nav>
     </div>
+  </header>
 
+  <main class="user-main" id="main-content">
+    <section class="user-edit-hero" aria-labelledby="watchlist-form-title">
+      <div class="user-edit-hero-copy">
+        <span class="mg-eyebrow">My Watchlist</span>
+        <h1 id="watchlist-form-title">Add to Watchlist</h1>
+        <p>Save a movie you want to watch later and keep your next cinema pick ready.</p>
+      </div>
+      <div class="user-edit-hero-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21 12 17 5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"></path>
+          <path d="M12 7v6"></path>
+          <path d="M9 10h6"></path>
+        </svg>
+      </div>
+    </section>
 
-    <!-- Main Content -->
-    <div class="main-content">
-      <div class="form-container">
-        <h2>Watchlist Form</h2>
-        <form name="frm" action="/savewatchlist" method="post">
+    <section class="user-panel user-edit-panel" aria-labelledby="watchlist-details-title">
+      <div class="user-section-head user-edit-head">
+        <div>
+          <span class="mg-eyebrow">Watchlist Details</span>
+          <h2 id="watchlist-details-title">Choose your movie</h2>
+        </div>
+        <a href="/mywatchlist" class="user-btn user-btn-outline user-edit-back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"></path>
+            <path d="m12 19-7-7 7-7"></path>
+          </svg>
+          Back to Watchlist
+        </a>
+      </div>
 
-          <div class="form-group">
-            <label for="uid">Username</label>
-            <select name="uid" id="uid" class="form-control">
+      <form name="frm" action="/savewatchlist" method="post" class="user-edit-form">
+        <div class="user-edit-grid">
+          <div class="user-edit-field">
+            <label for="uid" class="user-edit-label">Username</label>
+            <select name="uid" id="uid" class="user-edit-input">
               <option value="<%=id%>"><%=name%></option>
             </select>
           </div>
 
-          <div class="form-group">
-            <label for="movie">Movies</label>
-            <select name="mid" id="movie" class="form-control">
+          <div class="user-edit-field">
+            <label for="movie" class="user-edit-label">Movies</label>
+            <select name="mid" id="movie" class="user-edit-input">
               <% wamove.forEach((item, index) => { %>
                 <option value="<%= item.mid %>"><%= item.title %></option>
               <% }) %>
             </select>
+            <p class="user-form-note">Pick the movie you want to save.</p>
           </div>
+        </div>
 
-          <button type="submit" class="btn btn-primary">Submit Watchlist</button>
+        <div class="user-edit-actions">
+          <button type="submit" class="user-btn user-btn-primary user-edit-submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21 12 17 5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"></path>
+            </svg>
+            Submit Watchlist
+          </button>
+          <a href="/userviewmove" class="user-btn user-btn-outline">Cancel</a>
+        </div>
 
-          <div class="form-group mt-3 text-center">
-            <label class="text-success"><%= msg %></label>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
+        <div class="user-form-message" role="status" aria-live="polite"><%= msg %></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="user-footer">
+    <p>&copy; MovieGyan &middot; Designed by Suraj Kamble</p>
+  </footer>
+  <script src="/userajax.js"></script>
 </body>
+
 </html>

@@ -97,7 +97,7 @@ exports.userregister=((req,res)=>{
    let {username,password,confirmpassword,email,contact,city,role}=req.body;
    let result=adminmodel.addregisterdata(username,password,confirmpassword,email,contact,city,role);
    result.then((r)=>{
-    res.render("userlogin.ejs",{msg:"data store successfully...."});
+    res.render("userlogin.ejs",{msg:"Registration successful! You can now log in."});
    }).catch((err)=>{
     res.render("usersignup.ejs",{msg:"data not store successfully..."});
 
@@ -114,7 +114,8 @@ exports.validuserdata=((req,res)=>{
       req.session.usernamee=ress[0].username;
       if(role==='user')
       {
-       res.render("userdashboard.ejs",{viewprof:[publicUserProfile(ress[0])]});
+       
+       res.render("userdashboard.ejs", {viewprof: [publicUserProfile(ress[0])]});
       }else{
          res.render("userlogin.ejs",{msg:" invalid username and password "})
       }
@@ -171,6 +172,13 @@ let finalup=adminmodel.finalupdateuser(username,password,confirmpassword,contact
 //admin login
 exports.adminlogin=((req,res)=>{
    res.render("adminlogin.ejs",{msg:""});
+});
+
+exports.adminlogout=((req,res)=>{
+  if(req.session){
+    req.session.isadmin=false;
+  }
+  return res.redirect("/adminlogin");
 });
 
 exports.validadmin=((req,res)=>{
