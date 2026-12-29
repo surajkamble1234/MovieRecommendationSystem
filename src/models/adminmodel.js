@@ -29,6 +29,18 @@ exports.validuserdata=((...uservalidate)=>{
   });
 });
 
+exports.findUserProfileById=((uid)=>{
+  return new Promise((resolve,reject)=>{
+    conn.query("select uid, username, email, contact, city, role from userregister where uid=?",[uid],(err,result)=>{
+      if(err){
+        reject(err);
+      }else{
+        resolve(result);
+      }
+    });
+  });
+});
+
 exports.admindelete=((...userdel)=>{
    return new Promise((resolve,reject)=>{
       conn.query("delete from userregister where uid=?",[...userdel],(err,result)=>{

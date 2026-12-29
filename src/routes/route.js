@@ -11,6 +11,7 @@ router.get("/usersignup",adminctrl.usersignup);
 
 router.post("/useradd",adminctrl.userregister);
 router.post("/validuser",adminctrl.validuserdata);
+router.get("/dashboard",adminctrl.userdashboard);
 
 
 router.get("/updateuser",adminctrl.updateuser);

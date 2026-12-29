@@ -1,236 +1,207 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>User Movie Dashboard</title>
-
-  <!-- Bootstrap & Font Awesome -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
-
-  <style>
-    body {
-      overflow-x: hidden;
-      background-color: #f8f9fa;
-    }
-
-    .sidebar {
-      width:200px;
-      min-height: 100vh;
-    }
-
-    .sidebar .nav-link {
-      color: #fff;
-      cursor: pointer;
-    }
-
-    .sidebar .nav-link.active {
-      background-color: #343a40;
-      border-radius: 0.375rem;
-    }
-
-    .navbar-brand {
-      color: #fff;
-    }
-
-    .dynamic-content {
-      overflow-y: auto;
-      max-height: 85vh;
-      padding: 20px;
-    }
-
-    .content-section {
-      display: none;
-    }
-
-    .content-section.active {
-      display: block;
-    }
-
-    .movie-card {
-      width: 100%;
-      max-width: 300px;
-      height: 450px;
-      margin: auto;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      border-radius: 8px;
-    }
-
-    .movie-card img {
-      width: 100%;
-      height: 250px;
-      object-fit: scale-down;
-      background-color: black;
-    }
-
-    .movie-card .card-body {
-      text-align: center;
-      flex-grow: 1;
-    }
-
-    .movie-card:hover {
-      transform: scale(1.02);
-      box-shadow: 0 8px 16px rgba(0,0,0,0.3);
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-
-    /* 🎨 Decorative Profile Card Styling */
-    .profile-card {
-      background: linear-gradient(to bottom right, #e3f2fd, #ffffff);
-      border: 1px solid #cfd8dc;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-      border-radius: 20px;
-      padding: 30px;
-      transition: transform 0.3s ease;
-    }
-
-    .profile-card:hover {
-      transform: scale(1.01);
-    }
-
-    .profile-card .form-label {
-      font-weight: 600;
-      color: #0d47a1;
-    }
-
-    .profile-card .form-control {
-      border-radius: 10px;
-      border: 1px solid #90caf9;
-      background-color: #e3f2fd;
-    }
-
-    .profile-card .form-control:focus {
-      border-color: #1976d2;
-      box-shadow: 0 0 0 0.2rem rgba(25, 118, 210, 0.25);
-    }
-
-    .profile-header {
-      background: #1976d2;
-      color: white;
-      padding: 15px;
-      border-radius: 16px 16px 0 0;
-      text-align: center;
-    }
-
-    .profile-footer {
-      text-align: center;
-      padding-top: 15px;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | MovieGyan</title>
+  <meta name="description" content="Your MovieGyan dashboard for viewing your account details and exploring movies, shared recommendations and your watchlist.">
+  <link rel="stylesheet" href="/moviegyan.css">
+  <link rel="stylesheet" href="/user.css">
 </head>
-<body>
 
-  <!-- ✅ Mobile Navbar -->
-  <nav class="navbar navbar-dark bg-dark d-md-none">
-    <div class="container-fluid">
-      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasSidebar">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <span class="navbar-brand">User Dashboard</span>
-    </div>
-  </nav>
+<body class="user-page">
+  <%
+    const profile = viewprof && viewprof[0] ? viewprof[0] : {};
+    const loadFailed = typeof loadError !== "undefined" && loadError === true;
+    const displayValue = (value) => (value === null || value === undefined || value === "") ? "Not provided" : value;
+  %>
 
-  <div class="container-fluid">
-    <div class="row">
-      <!-- ✅ Sidebar -->
-      <nav id="offcanvasSidebar" class="col-md-2 col-lg-2 d-md-block bg-black sidebar offcanvas-md offcanvas-start text-white p-3">
-        <h4 class="text-center">👤 Welcome, <%=viewprof[0].username%></h4>
-        <hr />
-        <ul class="nav flex-column">
-          <li class="nav-item"><a href="/" class="nav-link active" data-section="homeSection"><i class="fas fa-home me-2"></i>Home</a></li>
-          <li class="nav-item"><a href="/userviewmove" class="nav-link" data-section="moviesSection"><i class="fas fa-video me-2"></i>View Movies</a></li>
-          <li class="nav-item"><a class="nav-link" data-section="detailsSection"><i class="fas fa-info-circle me-2"></i>View Profile</a></li>
-          <li class="nav-item"><a href="/viewrecommended" class="nav-link" data-section="subscribeSection"><i class="fas fa-bell me-2"></i>Recommended</a></li>
-          <li class="nav-item"><a href="/mywatchlist" class="nav-link" data-section="commentSection"><i class="fas fa-comment me-2"></i>My Watchlist</a></li>
-          <li class="nav-item"><a class="nav-link" href="/"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
-        </ul>
+  <a class="user-skip-link" href="#main-content">Skip to content</a>
+
+  <header class="user-navbar">
+    <div class="user-navbar-inner">
+      <a class="user-brand" href="/dashboard">
+        <img src="/img/moviegyan.png" alt="MovieGyan logo" class="user-brand-logo">
+        <span>Movie<span class="user-brand-accent">Gyan</span></span>
+      </a>
+      <nav class="user-nav-links" aria-label="User navigation">
+        <a href="/dashboard" class="user-nav-link is-active" aria-current="page">Dashboard</a>
+        <a href="/userviewmove" class="user-nav-link">Movies</a>
+        <a href="/viewrecommended" class="user-nav-link">Recommendations</a>
+        <a href="/mywatchlist" class="user-nav-link">My Watchlist</a>
+        <a href="/" class="user-nav-link user-nav-logout">Logout</a>
       </nav>
-
-      <!-- ✅ Dynamic Content -->
-      <main class="col-md-10 ms-sm-auto col-lg-10 px-md-4 pt-4">
-        <div class="dynamic-content">
-          <div id="homeSection" class="content-section active">
-            <h2>Welcome to the User Dashboard</h2>
-            <p>Select an option from the left sidebar to begin.</p>
-          </div>
-
-          <div id="searchSection" class="content-section">
-            <h2>🔍 Search Movies</h2>
-            <p>Find your favorite movies here.</p>
-          </div>
-
-          <div id="moviesSection" class="content-section">
-            <div class="container">
-              <div class="row" id="moviesContainer">
-                <!-- Movies will load here dynamically -->
-              </div>
-            </div>
-          </div>
-
-          <!-- ✅ User Profile Decorative Card -->
-          <div id="detailsSection" class="content-section">
-            <div class="container mt-5">
-              <div class="row justify-content-center">
-                <div class="col-md-8 col-lg-6">
-                  <div class="profile-card">
-                    <div class="profile-header">
-                      <h3 class="mb-0">👤 User Profile</h3>
-                    </div>
-                    <div class="card-body">
-                      <form>
-                        <div class="mb-3">
-                          <label class="form-label"><i class="fas fa-user me-2"></i>Username</label>
-                          <input type="text" class="form-control" value="<%= viewprof[0].username %>" readonly>
-                        </div>
-                        <div class="mb-3">
-                          <label class="form-label"><i class="fas fa-envelope me-2"></i>Email</label>
-                          <input type="email" class="form-control" value="<%= viewprof[0].email %>" readonly>
-                        </div>
-                        <div class="mb-3">
-                          <label class="form-label"><i class="fas fa-phone me-2"></i>Contact</label>
-                          <input type="text" class="form-control" value="<%= viewprof[0].contact %>" readonly>
-                        </div>
-                        <div class="mb-3">
-                          <label class="form-label"><i class="fas fa-city me-2"></i>City</label>
-                          <input type="text" class="form-control" value="<%= viewprof[0].city %>" readonly>
-                        </div>
-                      </form>
-                    </div>
-                    <div class="profile-footer">
-                      <a href="/updateuser?userid=<%= viewprof[0].uid %>" class="btn btn-outline-primary px-4">✏️ Edit Profile</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </main>
     </div>
-  </div>
+  </header>
 
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <main class="user-main" id="main-content">
+    <% if (loadFailed) { %>
+      <section class="user-movies-empty user-movies-error user-dashboard-error" role="alert" aria-labelledby="dashboard-error-title">
+        <div class="user-movies-empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 8v5M12 16h.01"></path>
+          </svg>
+        </div>
+        <h2 id="dashboard-error-title">We couldn't load your dashboard</h2>
+        <p>Sorry, we couldn't load your account details right now. Please try again later.</p>
+        <a href="/dashboard" class="user-btn user-btn-outline">Try Again</a>
+      </section>
+    <% } else { %>
+    <section class="user-hero" aria-labelledby="dashboard-title">
+      <div class="user-hero-copy">
+        <span class="mg-eyebrow">Your MovieGyan Account</span>
+        <h1 id="dashboard-title">Welcome back, <%= displayValue(profile.username) %></h1>
+        <p>
+          Your personal hub for discovering movies, exploring shared recommendations and keeping track of your watchlist.
+        </p>
+        <div class="user-hero-actions">
+          <a href="/userviewmove" class="user-btn user-btn-primary">
+            Browse Movies
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </a>
+          <a href="/viewrecommended" class="user-btn user-btn-outline">Explore Recommendations</a>
+        </div>
+      </div>
+      <div class="user-hero-emblem" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="12" cy="12" r="9"></circle>
+          <circle cx="12" cy="12" r="2.5"></circle>
+          <circle cx="8" cy="8" r="1.5"></circle>
+          <circle cx="16" cy="8" r="1.5"></circle>
+          <circle cx="16" cy="16" r="1.5"></circle>
+          <circle cx="8" cy="16" r="1.5"></circle>
+        </svg>
+      </div>
+    </section>
 
-  <!-- ✅ Section Switch Logic -->
-  <script>
-    document.querySelectorAll('.nav-link[data-section]').forEach(link => {
-      link.addEventListener('click', function () {
-        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-        this.classList.add('active');
+    <section class="user-panel" aria-labelledby="account-details-title">
+      <div class="user-section-head">
+        <div>
+          <span class="mg-eyebrow">Account Overview</span>
+          <h2 id="account-details-title">Your profile details</h2>
+        </div>
+        <a href="/updateuser?userid=<%= profile.uid %>" class="user-btn user-btn-outline">Edit Profile</a>
+      </div>
 
-        document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
-        const sectionId = this.getAttribute('data-section');
-        document.getElementById(sectionId)?.classList.add('active');
-      });
-    });
-  </script>
+      <dl class="user-profile-grid">
+        <div class="user-profile-item">
+          <dt>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21a8 8 0 0 0-16 0"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            Username
+          </dt>
+          <dd><%= displayValue(profile.username) %></dd>
+        </div>
 
+        <div class="user-profile-item">
+          <dt>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <path d="m3 7 9 6 9-6"></path>
+            </svg>
+            Email
+          </dt>
+          <dd><%= displayValue(profile.email) %></dd>
+        </div>
+
+        <div class="user-profile-item">
+          <dt>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"></path>
+            </svg>
+            Contact
+          </dt>
+          <dd><%= displayValue(profile.contact) %></dd>
+        </div>
+
+        <div class="user-profile-item">
+          <dt>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            City
+          </dt>
+          <dd><%= displayValue(profile.city) %></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="user-section" aria-labelledby="explore-title">
+      <div class="user-section-head">
+        <div>
+          <span class="mg-eyebrow">Explore MovieGyan</span>
+          <h2 id="explore-title">Where would you like to go?</h2>
+        </div>
+      </div>
+
+      <div class="user-quick-grid">
+        <a class="user-quick-card" href="/userviewmove">
+          <span class="user-quick-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <path d="M7 4v16M17 4v16M3 9h4M17 9h4M3 15h4M17 15h4"></path>
+            </svg>
+          </span>
+          <h3>View Movies</h3>
+          <p>Browse the movie library and explore the films available on MovieGyan.</p>
+          <span class="user-quick-cta">
+            Browse movies
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </span>
+        </a>
+
+        <a class="user-quick-card" href="/viewrecommended">
+          <span class="user-quick-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3Z"></path>
+            </svg>
+          </span>
+          <h3>Shared Recommendations</h3>
+          <p>See the shared list of movies recommended across MovieGyan.</p>
+          <span class="user-quick-cta">
+            View recommendations
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </span>
+        </a>
+
+        <a class="user-quick-card" href="/mywatchlist">
+          <span class="user-quick-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18l-6-4-6 4V4Z"></path>
+            </svg>
+          </span>
+          <h3>My Watchlist</h3>
+          <p>Open the movies you have saved and manage your watchlist.</p>
+          <span class="user-quick-cta">
+            Open watchlist
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </section>
+    <% } %>
+  </main>
+
+  <footer class="user-footer">
+    <p>&copy; MovieGyan &middot; Designed by Suraj Kamble</p>
+  </footer>
 </body>
+
 </html>

@@ -2,6 +2,15 @@ let adminmodel=require("../models/adminmodel.js");
 
 let dotenv=require("dotenv").config();
 
+const publicUserProfile=(user)=>({
+  uid:user.uid,
+  username:user.username,
+  email:user.email,
+  contact:user.contact,
+  city:user.city,
+  role:user.role
+});
+
 exports.adminctrl=((req,res)=>{
   res.render("home.ejs");
 });
@@ -35,8 +44,7 @@ exports.validuserdata=((req,res)=>{
       req.session.usernamee=ress[0].username;
       if(role==='user')
       {
-         // let name=ress[0].username;
-       res.render("userdashboard.ejs",{viewprof:ress});
+       res.render("userdashboard.ejs",{viewprof:[publicUserProfile(ress[0])]});
       }else{
          res.render("userlogin.ejs",{msg:" invalid username and password "})
       }
@@ -47,6 +55,23 @@ exports.validuserdata=((req,res)=>{
   }).catch((err)=>{
       res.render("error.ejs");
   }); 
+});
+
+exports.userdashboard=((req,res)=>{
+  let userid=req.session.user_id;
+  if(!userid){
+    return res.redirect("/user");
+  }
+  adminmodel.findUserProfileById(userid).then((users)=>{
+    let profile=users && users.length>0 ? users[0] : null;
+    if(!profile || profile.role!=='user'){
+      return res.redirect("/user");
+    }
+    res.render("userdashboard.ejs",{viewprof:[publicUserProfile(profile)]});
+  }).catch((err)=>{
+    console.error("Dashboard profile lookup failed:", err);
+    res.status(500).render("userdashboard.ejs",{viewprof:[],loadError:true});
+  });
 });
 
 
@@ -203,7 +228,8 @@ exports.userviewmovie=((req,res)=>{
   viewmovie.then((viewmo)=>{
     res.render("usermovieview.ejs",{viewm:viewmo});
   }).catch((err)=>{
-    res.render("usermovieview.ejs",{viewm:viewmo});
+    console.error("Movie library lookup failed:", err);
+    res.status(500).render("usermovieview.ejs",{viewm:[],loadError:true});
   });
 });
 
@@ -213,7 +239,8 @@ exports.moviesearch=((req,res)=>{
       searchobj.then((seaobj)=>{
        res.send(seaobj);
       }).catch((err)=>{
-        console.log(err)
+        console.error("Movie search failed:", err);
+        res.status(500).json({ error: "Error searching movies" });
       });
 });
 
@@ -347,7 +374,8 @@ let viewwatchobj=adminmodel.viewwatchlist(userwatchid);
     viewwatchobj.then((viewwa)=>{
      res.render("viewuserwatch.ejs",{viewatch:viewwa});
     }).catch((err)=>{
-      console.log(err);
+      console.error("Watchlist lookup failed:", err);
+      res.status(500).render("viewuserwatch.ejs",{viewatch:[],loadError:true});
     });
 
 });
@@ -407,7 +435,8 @@ exports.viewreco=((req,res)=>{
       viewreco.then((viewre)=>{
       res.render("viewrecommendedmovie.ejs",{viewreco:viewre});
       }).catch((err)=>{
-      console.log(err);
+      console.error("Recommendations lookup failed:", err);
+      res.status(500).render("viewrecommendedmovie.ejs",{viewreco:[],loadError:true});
       });
 });
 
