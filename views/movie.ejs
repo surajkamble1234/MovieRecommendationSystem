@@ -1,150 +1,240 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Add New Movie</title>
-  
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
-
-  <style>
-    body { overflow-x: hidden; background-color: #f8f9fa; }
-    .sidebar { min-height: 100vh; }
-    .sidebar .nav-link { color: #fff; cursor: pointer; }
-    .sidebar .nav-link.active { background-color: #343a40; border-radius: 0.375rem; }
-    .navbar-brand { color: #fff; }
-    .form-container {
-      max-width: 700px;
-      margin: auto;
-      background: #fff;
-      padding: 30px;
-      border-radius: 12px;
-      box-shadow: 0 0 15px rgba(0,0,0,0.1);
-    }
-    .form-title { text-align: center; margin-bottom: 30px; }
-    .msg-box { text-align: center; color: green; font-weight: bold; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add New Movie | MovieGyan</title>
+  <meta name="description" content="Add a new movie to the MovieGyan catalogue with details, runtime and media links.">
+  <link rel="stylesheet" href="/moviegyan.css">
+  <link rel="stylesheet" href="/admin.css">
 </head>
-<body>
 
-  <!-- ✅ Navbar (Mobile) -->
-  <nav class="navbar navbar-dark bg-dark d-md-none">
-    <div class="container-fluid">
-      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasSidebar">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <span class="navbar-brand">Movies Dashboard</span>
-    </div>
-  </nav>
+<body class="admin-page">
+  <%
+    const formMessage = typeof msg === "string" ? msg.trim() : (msg ? String(msg) : "");
+    const isErrorMessage = /not\s+saved|error|fail/i.test(formMessage);
+  %>
 
-  <div class="container-fluid">
-    <div class="row">
-      <!-- ✅ Sidebar Navigation -->
-      <nav id="offcanvasSidebar" class="col-md-2 col-lg-2 d-md-block bg-black sidebar offcanvas-md offcanvas-start text-white p-3">
-        <h4 class="text-center">🎬 Admin Panel</h4>
-        <hr />
-        <ul class="nav flex-column">
-          <ul class="nav flex-column">
-           
-             <li class="nav-item"><a href="/" class="nav-link active" data-section="dashboardSection"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
-        
-          <li class="nav-item"><a class="nav-link" data-section="categorySection"  href="/moviee"><i class="bi bi-tags me-2"  ></i>Add Movies</a></li>
-          <li class="nav-item"><a class="nav-link" data-section="moviesSection" href="/viewmovie"><i class="bi bi-film me-2"></i>All Movies</a></li>
-         
-          <li class="nav-item"><a class="nav-link" href="/reviewmovie" data-section="reviewsSection"><i class="bi bi-chat-dots me-2"></i>Reviews</a></li>
-         
-         
-        </ul>
-        </ul>
+  <a class="admin-skip-link" href="#main-content">Skip to content</a>
+
+  <header class="admin-mobile-bar">
+    <a class="admin-brand" href="/useradminview">
+      <img src="/img/moviegyan.png" alt="MovieGyan logo" class="admin-brand-logo">
+      <span>Movie<span class="admin-brand-accent">Gyan</span></span>
+    </a>
+    <button type="button" class="admin-menu-toggle" aria-label="Open admin navigation" aria-controls="adminSidebar" aria-expanded="false" data-admin-menu-toggle>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+  </header>
+
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin navigation">
+      <div class="admin-sidebar-head">
+        <a class="admin-brand" href="/useradminview">
+          <img src="/img/moviegyan.png" alt="MovieGyan logo" class="admin-brand-logo">
+          <span>Movie<span class="admin-brand-accent">Gyan</span></span>
+        </a>
+        <button type="button" class="admin-sidebar-close" aria-label="Close admin navigation" data-admin-menu-close>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <p class="admin-sidebar-eyebrow">Admin Panel</p>
+
+      <nav class="admin-nav" aria-label="Admin sections">
+        <a href="/useradminview" class="admin-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          Dashboard
+        </a>
+        <a href="/moviee" class="admin-nav-link is-active" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"></path>
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+          </svg>
+          Add Movies
+        </a>
+        <a href="/viewmovie" class="admin-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <path d="M7 4v16M17 4v16M3 9h4M17 9h4M3 15h4M17 15h4"></path>
+          </svg>
+          All Movies
+        </a>
+        <a href="/useradminview#users" class="admin-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          Users
+        </a>
+        <a href="/reviewmovie" class="admin-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"></path>
+            <path d="M8 9h8M8 13h5"></path>
+          </svg>
+          Reviews
+        </a>
       </nav>
 
-      <!-- ✅ Main Content -->
-      <main class="col-md-10 ms-sm-auto col-lg-10 px-md-4 pt-4">
-        <div class="form-container">
-          <h2 class="form-title">🎬 Add New Movie</h2>
+      <div class="admin-sidebar-foot">
+        <strong>MovieGyan Admin</strong>
+        <span>Manage movies, users, reviews and shared recommendations from one place.</span>
+      </div>
+    </aside>
 
-          <form name="frm" action="/savemovie" method="post">
-            <div class="mb-3">
-              <label for="title" class="form-label">Movie Title</label>
-              <input type="text" class="form-control" id="title" name="title" required>
-            </div>
+    <div class="admin-backdrop" data-admin-backdrop aria-hidden="true"></div>
 
-            <div class="mb-3">
-              <label for="description" class="form-label">Description</label>
-              <textarea class="form-control" id="description" name="description" rows="3" required></textarea>
-            </div>
-
-            <div class="mb-3">
-              <label for="release_date" class="form-label">Release Date</label>
-              <input type="date" class="form-control" id="release_date" name="release_date" required>
-            </div>
-
-            <div class="mb-3">
-              <label for="genre" class="form-label">Genre</label>
-              <input type="text" class="form-control" id="genre" name="genre" required>
-            </div>
-
-            <div class="mb-3">
-              <label for="director" class="form-label">Director</label>
-              <input type="text" class="form-control" id="director" name="director" required>
-            </div>
-
-            <div class="mb-3">
-              <label for="language" class="form-label">Language</label>
-              <input type="text" class="form-control" id="language" name="language" required>
-            </div>
-
-            <div class="mb-3">
-              <label for="country" class="form-label">Country</label>
-              <input type="text" class="form-control" id="country" name="country" required>
-            </div>
-
-            <div class="mb-3">
-              <label for="budget" class="form-label">Budget (USD)</label>
-              <input type="number" step="0.01" class="form-control" id="budget" name="budget" required>
-            </div>
-
-            <div class="mb-3">
-              <label for="revenue" class="form-label">Revenue (USD)</label>
-              <input type="number" step="0.01" class="form-control" id="revenue" name="revenue" required>
-            </div>
-
-            <div class="mb-3">
-              <label for="runtime" class="form-label">Runtime (minutes)</label>
-              <input type="number" class="form-control" id="runtime" name="runtime" required>
-            </div>
-
-            <div class="mb-3">
-              <label for="poster_url" class="form-label">Poster URL</label>
-              <input type="url" class="form-control" id="poster_url" name="poster_url" required>
-            </div>
-
-            <div class="mb-3">
-              <label for="trailer_url" class="form-label">Trailer URL</label>
-              <input type="url" class="form-control" id="trailer_url" name="trailer_url" required>
-            </div>
-
-            <div class="mb-3">
-              <label for="movie_url" class="form-label">Movie URL</label>
-              <input type="url" class="form-control" id="movie_url" name="movie_url" required>
-            </div>
-
-            <div class="mb-4 text-center">
-              <button type="submit" class="btn btn-primary px-4">Submit</button>
-            </div>
-
-            <div class="msg-box">
-              <%= msg %>
-            </div>
-          </form>
+    <main class="admin-main" id="main-content">
+      <section class="admin-hero admin-hero--compact" aria-labelledby="add-movie-title">
+        <div class="admin-hero-copy">
+          <span class="mg-eyebrow">Administration</span>
+          <h1 id="add-movie-title">Add New Movie</h1>
+          <p>
+            Add a new title to the MovieGyan catalogue with the details, runtime and media links viewers need.
+          </p>
         </div>
-      </main>
-    </div>
+        <div class="admin-hero-emblem" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <path d="M7 4v16M17 4v16M3 9h4M17 9h4M3 15h4M17 15h4"></path>
+            <path d="M12 9v6M9 12h6"></path>
+          </svg>
+        </div>
+      </section>
+
+      <% if (formMessage) { %>
+        <div class="mg-alert <%= isErrorMessage ? 'mg-alert-error' : 'mg-alert-success' %> admin-alert" role="<%= isErrorMessage ? 'alert' : 'status' %>" aria-live="polite">
+          <%= formMessage %>
+        </div>
+      <% } %>
+
+      <section class="admin-panel admin-form-panel" aria-labelledby="movie-form-title">
+        <div class="admin-section-head">
+          <div>
+            <span class="mg-eyebrow">Catalogue Entry</span>
+            <h2 id="movie-form-title">Movie details</h2>
+          </div>
+          <p class="admin-form-note"><span class="admin-required-mark" aria-hidden="true">*</span> Required field</p>
+        </div>
+
+        <form name="frm" action="/savemovie" method="post" class="admin-form">
+          <fieldset class="admin-form-section">
+            <legend class="admin-form-legend">
+              <span class="admin-form-legend-title">Movie Information</span>
+              <span class="admin-form-legend-sub">Core details that describe the title.</span>
+            </legend>
+
+            <div class="admin-form-grid">
+              <div class="admin-field">
+                <label for="title" class="admin-label">Movie Title <span class="admin-required-mark" aria-hidden="true">*</span></label>
+                <input type="text" class="mg-input admin-input" id="title" name="title" placeholder="e.g. The Dark Knight" autocomplete="off" required>
+              </div>
+
+              <div class="admin-field">
+                <label for="release_date" class="admin-label">Release Date <span class="admin-required-mark" aria-hidden="true">*</span></label>
+                <input type="date" class="mg-input admin-input" id="release_date" name="release_date" required>
+              </div>
+
+              <div class="admin-field admin-field--full">
+                <label for="description" class="admin-label">Description <span class="admin-required-mark" aria-hidden="true">*</span></label>
+                <textarea class="mg-input admin-input admin-textarea" id="description" name="description" rows="3" placeholder="Write a short synopsis of the movie..." required></textarea>
+              </div>
+
+              <div class="admin-field">
+                <label for="genre" class="admin-label">Genre <span class="admin-required-mark" aria-hidden="true">*</span></label>
+                <input type="text" class="mg-input admin-input" id="genre" name="genre" placeholder="e.g. Action, Drama" autocomplete="off" required>
+              </div>
+
+              <div class="admin-field">
+                <label for="director" class="admin-label">Director <span class="admin-required-mark" aria-hidden="true">*</span></label>
+                <input type="text" class="mg-input admin-input" id="director" name="director" placeholder="e.g. Christopher Nolan" autocomplete="off" required>
+              </div>
+
+              <div class="admin-field">
+                <label for="language" class="admin-label">Language <span class="admin-required-mark" aria-hidden="true">*</span></label>
+                <input type="text" class="mg-input admin-input" id="language" name="language" placeholder="e.g. English" autocomplete="off" required>
+              </div>
+
+              <div class="admin-field">
+                <label for="country" class="admin-label">Country <span class="admin-required-mark" aria-hidden="true">*</span></label>
+                <input type="text" class="mg-input admin-input" id="country" name="country" placeholder="e.g. United States" autocomplete="off" required>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="admin-form-section">
+            <legend class="admin-form-legend">
+              <span class="admin-form-legend-title">Financial &amp; Runtime Details</span>
+              <span class="admin-form-legend-sub">Production numbers and running time.</span>
+            </legend>
+
+            <div class="admin-form-grid admin-form-grid--three">
+              <div class="admin-field">
+                <label for="budget" class="admin-label">Budget (USD) <span class="admin-required-mark" aria-hidden="true">*</span></label>
+                <input type="number" step="0.01" class="mg-input admin-input" id="budget" name="budget" placeholder="e.g. 185000000" min="0" inputmode="decimal" required>
+              </div>
+
+              <div class="admin-field">
+                <label for="revenue" class="admin-label">Revenue (USD) <span class="admin-required-mark" aria-hidden="true">*</span></label>
+                <input type="number" step="0.01" class="mg-input admin-input" id="revenue" name="revenue" placeholder="e.g. 1004558444" min="0" inputmode="decimal" required>
+              </div>
+
+              <div class="admin-field">
+                <label for="runtime" class="admin-label">Runtime (minutes) <span class="admin-required-mark" aria-hidden="true">*</span></label>
+                <input type="number" class="mg-input admin-input" id="runtime" name="runtime" placeholder="e.g. 152" min="1" inputmode="numeric" required>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="admin-form-section">
+            <legend class="admin-form-legend">
+              <span class="admin-form-legend-title">Movie Media &amp; Links</span>
+              <span class="admin-form-legend-sub">Poster, trailer and watch links for this movie.</span>
+            </legend>
+
+            <div class="admin-form-grid">
+              <div class="admin-field">
+                <label for="poster_url" class="admin-label">Poster URL <span class="admin-required-mark" aria-hidden="true">*</span></label>
+                <input type="url" class="mg-input admin-input" id="poster_url" name="poster_url" placeholder="https://..." autocomplete="off" required>
+              </div>
+
+              <div class="admin-field">
+                <label for="trailer_url" class="admin-label">Trailer URL <span class="admin-required-mark" aria-hidden="true">*</span></label>
+                <input type="url" class="mg-input admin-input" id="trailer_url" name="trailer_url" placeholder="https://..." autocomplete="off" required>
+              </div>
+
+              <div class="admin-field admin-field--full">
+                <label for="movie_url" class="admin-label">Movie URL <span class="admin-required-mark" aria-hidden="true">*</span></label>
+                <input type="url" class="mg-input admin-input" id="movie_url" name="movie_url" placeholder="https://..." autocomplete="off" required>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="admin-form-actions">
+            <p class="admin-form-actions-note">Review the details before submitting.</p>
+            <button type="submit" class="admin-btn admin-btn-primary">Add Movie</button>
+          </div>
+        </form>
+      </section>
+    </main>
   </div>
 
-  <!-- Bootstrap JS Bundle -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <footer class="admin-footer">
+    <p>&copy; MovieGyan &middot; Designed by Suraj Kamble</p>
+  </footer>
+
+  <script src="/admin.js"></script>
 </body>
+
 </html>
