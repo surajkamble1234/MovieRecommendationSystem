@@ -76,7 +76,7 @@
           </svg>
           All Movies
         </a>
-        <a href="#users" class="admin-nav-link">
+        <a href="/adminusers" class="admin-nav-link">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
             <circle cx="9" cy="7" r="4"></circle>
@@ -213,9 +213,12 @@
             <span class="mg-eyebrow">User Management</span>
             <h2 id="admin-users-title">Registered users</h2>
           </div>
-          <% if (!dashboardUsersError) { %>
-            <span class="admin-count-badge"><%= dashboardUsers.length %> total</span>
-          <% } %>
+          <div class="admin-section-actions">
+            <% if (!dashboardUsersError) { %>
+              <span class="admin-count-badge"><%= dashboardUsers.length %> total</span>
+            <% } %>
+            <a href="/adminusers" class="admin-btn admin-btn-outline admin-btn-sm">Manage Users</a>
+          </div>
         </div>
 
         <% if (dashboardUsersError) { %>

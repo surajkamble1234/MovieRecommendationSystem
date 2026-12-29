@@ -1232,3 +1232,53 @@
     min-width: 240px;
   }
 }
+
+/* Users page */
+.admin-users-panel {
+  margin-top: 0;
+}
+
+.admin-section-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-users-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.admin-users-results {
+  margin: 0;
+  padding-bottom: 10px;
+  color: var(--mg-muted);
+  font-size: 0.88rem;
+}
+
+.admin-users-results span {
+  color: var(--mg-text);
+  font-weight: 700;
+}
+
+.admin-users-table-wrap {
+  border-color: rgba(242, 184, 75, 0.14);
+}
+
+.admin-users-table {
+  min-width: 760px;
+}
+
+@media (max-width: 767px) {
+  .admin-users-toolbar {
+    align-items: flex-start;
+  }
+
+  .admin-users-results {
+    padding-bottom: 0;
+  }
+}

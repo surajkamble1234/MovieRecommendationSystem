@@ -199,6 +199,23 @@ exports.viewuseradmin = ((req, res) => {
   }
 });
 
+const renderAdminUsers=(res)=>{
+  return Promise.resolve().then(()=>adminmodel.viewalluser()).then((users)=>{
+    const userRows=Array.isArray(users) ? users : [];
+    const viewuserdata=userRows.map(publicUserProfile);
+    res.render("adminusers.ejs",{viewuserdata,usersError:false});
+  }).catch((err)=>{
+    console.error("Admin users lookup failed:", err);
+    res.status(500).render("adminusers.ejs",{viewuserdata:[],usersError:true});
+  });
+};
+
+exports.viewadminusers = ((req, res) => {
+  if(req.session.isadmin){
+    renderAdminUsers(res);
+  }
+});
+
 exports.deleteadmin=((req,res)=>{
   let userid=req.query.userid;
   let deluser=adminmodel.admindelete(userid);

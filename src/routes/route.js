@@ -20,6 +20,7 @@ router.post("/finaluserupdate",adminctrl.finalupdateuser);
 router.get("/adminlogin",adminctrl.adminlogin);
 router.post("/validadminn",adminctrl.validadmin);
 router.get("/useradminview",adminctrl.viewuseradmin);
+router.get("/adminusers",adminctrl.viewadminusers);
 
 
 

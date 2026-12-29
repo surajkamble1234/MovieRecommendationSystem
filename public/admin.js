@@ -56,4 +56,35 @@
       }
     });
   });
+
+  const userSearchInput = document.querySelector("[data-admin-user-search]");
+  const userRows = Array.from(document.querySelectorAll("[data-admin-user-row]"));
+  const noResultsRow = document.querySelector("[data-admin-users-no-results]");
+  const visibleCount = document.querySelector("[data-admin-users-visible]");
+
+  if (userSearchInput && userRows.length > 0) {
+    const applyUserFilter = () => {
+      const query = userSearchInput.value.trim().toLowerCase();
+      let matches = 0;
+
+      userRows.forEach((row) => {
+        const haystack = (row.getAttribute("data-search") || row.textContent || "").toLowerCase();
+        const isMatch = query === "" || haystack.includes(query);
+        row.hidden = !isMatch;
+        if (isMatch) {
+          matches += 1;
+        }
+      });
+
+      if (noResultsRow) {
+        noResultsRow.hidden = matches !== 0;
+      }
+      if (visibleCount) {
+        visibleCount.textContent = String(matches);
+      }
+    };
+
+    userSearchInput.addEventListener("input", applyUserFilter);
+    applyUserFilter();
+  }
 })();

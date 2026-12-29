@@ -307,7 +307,7 @@ test("Admin dashboard: template navigation, initial visibility, and responsive s
   assert.match(html, /href="\/useradminview"/);
   assert.match(html, /href="\/moviee"/);
   assert.match(html, /href="\/viewmovie"/);
-  assert.match(html, /href="#users"/);
+  assert.match(html, /href="\/adminusers"/);
   assert.match(html, /href="\/reviewmovie"/);
   assert.equal(html.includes('href="/validadminn"'), false);
   assert.equal(html.includes("content-section"), false);
