@@ -26,7 +26,12 @@
         <img src="/img/moviegyan.png" alt="MovieGyan logo" class="user-brand-logo">
         <span>Movie<span class="user-brand-accent">Gyan</span></span>
       </a>
-      <nav class="user-nav-links" aria-label="User navigation">
+      <button type="button" class="user-menu-toggle" aria-label="Open menu" aria-controls="userNavLinks" aria-expanded="false" data-user-menu-toggle>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+      <nav class="user-nav-links" id="userNavLinks" aria-label="User navigation" data-user-nav-links>
         <a href="/dashboard" class="user-nav-link">Dashboard</a>
         <a href="/userviewmove" class="user-nav-link">Movies</a>
         <a href="/viewrecommended" class="user-nav-link is-active" aria-current="page">Recommendations</a>
@@ -165,6 +170,7 @@
       });
     })();
   </script>
+  <script src="/userajax.js"></script>
 </body>
 
 </html>

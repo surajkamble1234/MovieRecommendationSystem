@@ -74,6 +74,34 @@
   color: var(--mg-gold);
 }
 
+.user-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid rgba(242, 184, 75, 0.28);
+  border-radius: 12px;
+  background: rgba(242, 184, 75, 0.08);
+  color: var(--mg-gold);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.user-menu-toggle:hover,
+.user-menu-toggle:focus-visible {
+  border-color: rgba(242, 184, 75, 0.55);
+  background: rgba(242, 184, 75, 0.14);
+  color: var(--mg-gold-soft);
+}
+
+.user-menu-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
 .user-nav-links {
   display: flex;
   flex-wrap: wrap;
@@ -92,7 +120,7 @@
 }
 
 .user-nav-link:hover,
-.user-nav-link:focus {
+.user-nav-link:focus-visible {
   color: var(--mg-text);
   background: rgba(255, 255, 255, 0.06);
 }
@@ -108,7 +136,7 @@
 }
 
 .user-nav-logout:hover,
-.user-nav-logout:focus {
+.user-nav-logout:focus-visible {
   border-color: rgba(255, 122, 122, 0.5);
   background: rgba(255, 122, 122, 0.1);
   color: #ffd0d0;
@@ -397,6 +425,31 @@
 @media (max-width: 767px) {
   .user-navbar-inner {
     padding: 12px 16px;
+    gap: 10px 14px;
+  }
+
+  .user-menu-toggle {
+    display: inline-flex;
+  }
+
+  .user-nav-links.is-collapsible {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(242, 184, 75, 0.12);
+  }
+
+  .user-nav-links.is-collapsible.is-open {
+    display: flex;
+  }
+
+  .user-nav-link {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
   }
 
   .user-main {
@@ -437,8 +490,7 @@
 
 @media (max-width: 576px) {
   .user-navbar-inner {
-    justify-content: center;
-    padding: 12px 14px;
+    padding: 10px 14px;
   }
 
   .user-brand {
@@ -450,14 +502,8 @@
     height: 38px;
   }
 
-  .user-nav-links {
-    justify-content: center;
-    gap: 4px;
-  }
-
   .user-nav-link {
-    padding: 6px 10px;
-    font-size: 0.85rem;
+    font-size: 0.88rem;
   }
 
   .user-main {
@@ -509,6 +555,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .user-menu-toggle,
   .user-nav-link,
   .user-btn,
   .user-quick-card,
