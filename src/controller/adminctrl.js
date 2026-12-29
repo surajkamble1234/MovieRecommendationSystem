@@ -11,6 +11,76 @@ const publicUserProfile=(user)=>({
   role:user.role
 });
 
+const countFromRows=(rows)=>{
+  if(!Array.isArray(rows) || rows.length===0){
+    return 0;
+  }
+  const row=rows[0];
+  if(typeof row==="number"){
+    return row;
+  }
+  if(row && typeof row==="object"){
+    const key=Object.keys(row).find((name)=>name.toLowerCase().includes("count"));
+    const value=Number(key ? row[key] : Object.values(row)[0]);
+    return Number.isFinite(value) ? value : 0;
+  }
+  return 0;
+};
+
+const renderAdminDashboard=(res)=>{
+  const tasks=[
+    Promise.resolve().then(()=>adminmodel.viewalluser()),
+    Promise.resolve().then(()=>adminmodel.allmovies()),
+    Promise.resolve().then(()=>adminmodel.viewreview()),
+    Promise.resolve().then(()=>adminmodel.viewrecommended())
+  ];
+
+  return Promise.allSettled(tasks).then(([usersResult,moviesResult,reviewsResult,recommendationsResult])=>{
+    const resolveRows=(result,label)=>{
+      if(result.status==="rejected"){
+        console.error(label+" lookup failed:", result.reason);
+        return null;
+      }
+      return Array.isArray(result.value) ? result.value : [];
+    };
+
+    const userRows=resolveRows(usersResult,"Admin dashboard users");
+    const movieRows=resolveRows(moviesResult,"Admin dashboard movies");
+    const reviewRows=resolveRows(reviewsResult,"Admin dashboard reviews");
+    const recommendationRows=resolveRows(recommendationsResult,"Admin dashboard recommendations");
+
+    const viewuserdata=userRows ? userRows.map(publicUserProfile) : [];
+    const stats={
+      users:userRows ? viewuserdata.length : null,
+      movies:movieRows ? countFromRows(movieRows) : null,
+      reviews:reviewRows ? reviewRows.length : null,
+      recommendations:recommendationRows ? recommendationRows.length : null
+    };
+    const statErrors={
+      users:userRows===null,
+      movies:movieRows===null,
+      reviews:reviewRows===null,
+      recommendations:recommendationRows===null
+    };
+    const locals={
+      viewuserdata,
+      stats,
+      statErrors,
+      usersError:statErrors.users,
+      hasDashboardError:Object.values(statErrors).some(Boolean)
+    };
+
+    if(locals.hasDashboardError){
+      res.status(500).render("admindashboard.ejs",locals);
+    }else{
+      res.render("admindashboard.ejs",locals);
+    }
+  }).catch((err)=>{
+    console.error("Admin dashboard render failed:", err);
+    res.status(500).render("error.ejs");
+  });
+};
+
 exports.adminctrl=((req,res)=>{
   res.render("home.ejs");
 });
@@ -111,14 +181,7 @@ exports.validadmin=((req,res)=>{
       {    let role=validad[0].role;
          if((adminkey===process.env.adminkey)&&role==='admin')
          {   req.session.isadmin=true;
-            //here taking all userdata
-            let viewuse=adminmodel.viewalluser();
-                viewuse.then((data)=>{
-                  res.render("admindashboard.ejs",{viewuserdata:data});
-                }).catch((err)=>{
-                  res.render("error.ejs");
-                })
-               
+            renderAdminDashboard(res);
          }else{
             res.render("adminlogin.ejs",{msg:"invalid username and password"});
          }
@@ -132,29 +195,18 @@ exports.validadmin=((req,res)=>{
 
 exports.viewuseradmin = ((req, res) => {
   if(req.session.isadmin){
-  adminmodel.viewalluser()
-    .then((data) => {
-      res.render("admindashboard.ejs", { viewuserdata: data });
-    })
-    .catch((err) => {
-      res.render("error.ejs");
-    });
-    }
+    renderAdminDashboard(res);
+  }
 });
 
 exports.deleteadmin=((req,res)=>{
   let userid=req.query.userid;
   let deluser=adminmodel.admindelete(userid);
       deluser.then((deluse)=>{
-         let viewuse=adminmodel.viewalluser();
-                viewuse.then((data)=>{
-                  res.render("admindashboard.ejs",{viewuserdata:data});
-                }).catch((err)=>{
-                  res.render("error.ejs");
-                })
+        renderAdminDashboard(res);
       }).catch((err)=>{
-            res.render("admindashboard.ejs",{viewuserdata:data});
-        
+        console.error("Admin user delete failed:", err);
+        renderAdminDashboard(res);
       });
 });
 
@@ -175,14 +227,10 @@ exports.finalupdateadmin=((req,res)=>{
 let {username,password,confirmpassword,contact,city,uid}=req.body;
 let finalup=adminmodel.finalupdateuser(username,password,confirmpassword,contact,city,uid);
     finalup.then((userup)=>{
-        let viewuse=adminmodel.viewalluser();
-                viewuse.then((data)=>{
-                  res.render("admindashboard.ejs",{viewuserdata:data});
-                }).catch((err)=>{
-                  res.render("error.ejs");
-                })
+      renderAdminDashboard(res);
     }).catch((err)=>{
-      res.render("admindashboard.ejs",{viewuserdata:data});
+      console.error("Admin user update failed:", err);
+      renderAdminDashboard(res);
     });
 });
 // movie section

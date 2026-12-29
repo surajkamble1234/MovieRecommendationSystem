@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "test": "node --test tests/stage6-backend-error-handling.test.js"
+    "test": "node --test tests/stage6-backend-error-handling.test.js tests/stage7-admin-dashboard.test.js"
   },
   "author": "Vishal,Shreeharsh,Suraj",
   "license": "ISC",
