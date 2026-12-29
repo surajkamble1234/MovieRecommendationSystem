@@ -1,173 +1,133 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>User Login</title>
-
-  <!-- Bootstrap CSS -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css" 
-        integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" 
-        crossorigin="anonymous">
-
-  <style>
-    body {
-      /* background: linear-gradient(135deg, #74ebd5, #acb6e5); */
-      background: #0F2027;  /* fallback for old browsers */
-background: -webkit-linear-gradient(to top, #2C5364, #203A43, #0F2027);  /* Chrome 10-25, Safari 5.1-6 */
-background: linear-gradient(to top, #2C5364, #203A43, #0F2027); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
-
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-    }
-
-    .login-container {
-      background-color: #ffffff;
-      padding: 30px;
-      border-radius: 12px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-      width: 100%;
-      max-height: 500px;
-      overflow-y: auto;
-      max-width: 420px;
-      margin: auto;
-    }
-
-    .login-container h2 {
-      text-align: center;
-      margin-bottom: 25px;
-      font-weight: bold;
-      color: #333;
-    }
-
-    .form-group label {
-      font-weight: 500;
-    }
-
-    .btn-primary {
-      width: 100%;
-      font-weight: bold;
-    }
-
-    .form-check-label {
-      font-size: 0.9rem;
-    }
-
-    .form-check-label a {
-      color: #007bff;
-      text-decoration: none;
-    }
-
-    .form-check-label a:hover {
-      text-decoration: underline;
-    }
-
-    small {
-      font-size: 0.9rem;
-    }
-
-    input:focus {
-  outline: none;
-  box-shadow: none;
-}
-
-input.valid {
-  border: 2px solid green;
-}
-
-input.invalid {
-  border: 2px solid red;
-}
- .login-container
-    {
-      background-color: #0F2027;
-      
-    }
-    .txt-color
-    {
-      color: white;
-    }
-    #heads
-    {
-      color: white;
-    }
-    small {
-    font-size: 0.9rem;
-    color: white;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Signup | MovieGyan</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+  <link rel="stylesheet" href="/moviegyan.css">
+  <link rel="stylesheet" href="/auth.css">
 </head>
 
-<body>
+<body class="auth-page">
+  <!-- Navbar -->
+  <header class="mg-navbar">
+    <div class="mg-navbar-inner">
+      <a class="mg-brand" href="/">
+        <img src="/img/moviegyan.png" alt="MovieGyan logo" class="mg-brand-logo">
+        <span>Movie<span class="mg-brand-accent">Gyan</span></span>
+      </a>
+      <nav class="mg-nav-links" aria-label="Main navigation">
+        <a href="/" class="mg-nav-link">Home</a>
+        <a href="/smart" class="mg-nav-link">Smart Search</a>
+        <a href="/user" class="mg-nav-link mg-nav-active">User Login</a>
+        <a href="/adminlogin" class="mg-nav-link">Admin Login</a>
+      </nav>
+    </div>
+  </header>
 
-  <!-- Optional: EJS include -->
-  <%- include("dashboard.ejs") %>
+  <main class="auth-main">
+    <section class="auth-card auth-card-wide">
+      <div class="auth-visual">
+        <img src="/img/home/auth-side.svg" alt="" class="auth-visual-img">
+        <div class="auth-visual-content">
+          <span class="mg-eyebrow">Join MovieGyan</span>
+          <h2>Build your personal cinema shelf.</h2>
+          <p>Create an account to save favourites, rate movies and get recommendations.</p>
+        </div>
+      </div>
 
-  <div class="login-container">
-    <h2 id="heads">User Signup</h2>
-   <form name="frm" action="/useradd" method="post">
-  <div class="form-group mb-4">
-    <label for="uname" class="txt-color">Username</label>
-    <input type="text" name="username" class="form-control" id="use" placeholder="Enter Username" onkeyup="validuse()">
-    <small id="usernameMsg"></small>
-  </div>
+      <div class="auth-panel">
+        <div class="auth-panel-inner">
+          <span class="mg-eyebrow">Create Account</span>
+          <h1>User Signup</h1>
+          <p class="auth-subtitle">Fill in your details to get started with MovieGyan.</p>
 
-  <div class="form-group mb-4">
-    <label for="password" class="txt-color">Password</label>
-    <input type="password" name="password" class="form-control" id="password" placeholder="Password" onkeyup="validpass()">
-    <small id="passwordMsg"></small>
-  </div>
+          <form name="frm" action="/useradd" method="post" class="auth-form">
+            <div class="auth-form-grid">
+              <div class="auth-field">
+                <label for="use" class="auth-label">Username</label>
+                <input type="text" name="username" class="mg-input" id="use"
+                  placeholder="Enter your username" onkeyup="validuse()">
+                <small id="usernameMsg" class="field-msg"></small>
+              </div>
 
-  <div class="form-group mb-4">
-    <label for="confirmPassword" class="txt-color">Confirm Password</label>
-    <input type="password" name="confirmpassword" class="form-control" id="confirmPassword" placeholder="Confirm Password" onkeyup="validConfirmPassword()">
-    <small id="confirmPasswordMsg"></small>
-  </div>
+              <div class="auth-field">
+                <label for="password" class="auth-label">Password</label>
+                <div class="password-wrap">
+                  <input type="password" name="password" class="mg-input" id="password"
+                    placeholder="At least 6 characters" onkeyup="validpass()">
+                  <button type="button" class="password-toggle"
+                    onclick="togglePassword('password', this)">Show</button>
+                </div>
+                <small id="passwordMsg" class="field-msg"></small>
+              </div>
 
-  <div class="form-group mb-4">
-    <label for="email" class="txt-color">Email</label>
-    <input type="text" name="email" class="form-control" id="email" placeholder="Email" onkeyup="validEmail()">
-    <small id="emailMsg"></small>
-  </div>
+              <div class="auth-field">
+                <label for="confirmPassword" class="auth-label">Confirm Password</label>
+                <div class="password-wrap">
+                  <input type="password" name="confirmpassword" class="mg-input" id="confirmPassword"
+                    placeholder="Re-enter your password" onkeyup="validConfirmPassword()">
+                  <button type="button" class="password-toggle"
+                    onclick="togglePassword('confirmPassword', this)">Show</button>
+                </div>
+                <small id="confirmPasswordMsg" class="field-msg"></small>
+              </div>
 
-  <div class="form-group mb-4">
-    <label for="contact" class="txt-color">Contact</label>
-    <input type="text" name="contact" class="form-control" id="contact" placeholder="Contact" onkeyup="validContact()">
-    <small id="contactMsg"></small>
-  </div>
+              <div class="auth-field">
+                <label for="email" class="auth-label">Email</label>
+                <input type="text" name="email" class="mg-input" id="email"
+                  placeholder="you@example.com" onkeyup="validEmail()">
+                <small id="emailMsg" class="field-msg"></small>
+              </div>
 
-  <div class="form-group mb-4">
-    <label for="city" class="txt-color">City</label>
-    <input type="text" name="city" class="form-control" id="city" placeholder="City" onkeyup="validCity()">
-    <small id="cityMsg"></small>
-  </div>
+              <div class="auth-field">
+                <label for="contact" class="auth-label">Contact</label>
+                <input type="text" name="contact" class="mg-input" id="contact"
+                  placeholder="10-digit mobile number" onkeyup="validContact()">
+                <small id="contactMsg" class="field-msg"></small>
+              </div>
 
-  <div class="form-group mb-4">
-    <select name="role" class="form-control">
-      <option value="user" style="color: black;">user</option>
-      <option value="admin" style="color: black;">admin</option>
-    </select>
-  </div>
+              <div class="auth-field">
+                <label for="city" class="auth-label">City</label>
+                <input type="text" name="city" class="mg-input" id="city"
+                  placeholder="Enter your city" onkeyup="validCity()">
+                <small id="cityMsg" class="field-msg"></small>
+              </div>
 
-  <div class="form-group text-center mb-4">
-    <label class="form-check-label txt-color">Have an account? <a href="/user">Login</a></label>
-  </div>
+              <div class="auth-field auth-field-full">
+                <label for="role" class="auth-label">Account Type</label>
+                <select name="role" class="mg-input mg-select" id="role">
+                  <option value="user">User</option>
+                  <option value="admin">Admin</option>
+                </select>
+              </div>
+            </div>
 
-  <div class="text-center mb-3">
-    <button type="submit" class="btn btn-primary">Sign Up</button>
-  </div>
-   
-  <div class="form-group form-check">
-    <label class="form-check-label text-light d-block text-center mt-3"><%=msg%></label>
-  </div>
+            <button type="submit" class="mg-btn mg-btn-gold auth-submit">Sign Up</button>
 
- 
-</form>
+            <% if (msg && msg.length > 0) { %>
+              <% let isError = msg.indexOf("invalid") !== -1 || msg.indexOf("not") !== -1; %>
+              <div class="mg-alert auth-message <%= isError ? 'mg-alert-error' : '' %>" role="status">
+                <%= msg %>
+              </div>
+            <% } %>
+          </form>
 
-  </div>
+          <p class="auth-switch">Already have an account? <a href="/user">Login</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mg-page-footer">
+    <p>&copy; MovieGyan &middot; Designed by Suraj Kamble</p>
+  </footer>
 
   <script src="/validations/regvalidation.js"></script>
+  <script src="/auth.js"></script>
 </body>
+
 </html>

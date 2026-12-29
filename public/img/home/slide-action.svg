@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Cinema action scene with a city skyline at sunset">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#120b10"/>
+      <stop offset="0.45" stop-color="#3a1320"/>
+      <stop offset="0.75" stop-color="#b2472d"/>
+      <stop offset="1" stop-color="#f2b84b"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffdca1" stop-opacity="0.95"/>
+      <stop offset="0.45" stop-color="#f2b84b" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#f2b84b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0a0c11"/>
+      <stop offset="0.5" stop-color="#1b1d28"/>
+      <stop offset="1" stop-color="#0a0c11"/>
+    </linearGradient>
+    <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff5847" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffb347" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#fff2c9" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="1080" cy="560" r="330" fill="url(#sun)" filter="url(#soft)"/>
+  <circle cx="1080" cy="560" r="118" fill="#ffd68a" opacity="0.85"/>
+  <g fill="#160d14" opacity="0.92">
+    <path d="M0 650h110v-70h45v36h55v-110h70v72h40v-128h80v96h50v-60h75v88h58v-145h82v112h48v-74h70v96h72v-50h62v90h68v-120h76v140h52v-70h80v96h70v-48h60v130H0z"/>
+  </g>
+  <g fill="#0c0a10">
+    <path d="M0 720h250v-80h70v40h95v-105h64v76h90v-45h80v112h100v-80h92v60h105v-92h72v120h88v-45h90v80h140v-110h72v132h92v-58h100v142H0z"/>
+  </g>
+  <path d="M0 770L1600 700V900H0z" fill="url(#road)"/>
+  <path d="M620 900L930 760h80L1360 900z" fill="#090a0f"/>
+  <path d="M640 900L950 770h30L990 900z" fill="#f2b84b" opacity="0.18"/>
+  <g filter="url(#soft)">
+    <path d="M120 738C420 720 760 700 1120 675c160-11 320-20 480-28" stroke="url(#trail)" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M80 760C430 742 780 720 1180 692c120-9 240-17 360-24" stroke="url(#trail)" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.8"/>
+    <path d="M300 790C650 768 1010 744 1460 716" stroke="url(#trail)" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.55"/>
+  </g>
+  <g opacity="0.16" fill="#f2b84b">
+    <rect x="0" y="28" width="1600" height="8"/>
+    <rect x="0" y="864" width="1600" height="8"/>
+    <g>
+      <rect x="40" y="12" width="28" height="14" rx="3"/>
+      <rect x="100" y="12" width="28" height="14" rx="3"/>
+      <rect x="160" y="12" width="28" height="14" rx="3"/>
+      <rect x="220" y="12" width="28" height="14" rx="3"/>
+      <rect x="280" y="12" width="28" height="14" rx="3"/>
+      <rect x="340" y="12" width="28" height="14" rx="3"/>
+      <rect x="400" y="12" width="28" height="14" rx="3"/>
+      <rect x="460" y="12" width="28" height="14" rx="3"/>
+      <rect x="520" y="12" width="28" height="14" rx="3"/>
+      <rect x="580" y="12" width="28" height="14" rx="3"/>
+      <rect x="640" y="12" width="28" height="14" rx="3"/>
+      <rect x="700" y="12" width="28" height="14" rx="3"/>
+      <rect x="760" y="12" width="28" height="14" rx="3"/>
+      <rect x="820" y="12" width="28" height="14" rx="3"/>
+      <rect x="880" y="12" width="28" height="14" rx="3"/>
+      <rect x="940" y="12" width="28" height="14" rx="3"/>
+      <rect x="1000" y="12" width="28" height="14" rx="3"/>
+    </g>
+  </g>
+</svg>

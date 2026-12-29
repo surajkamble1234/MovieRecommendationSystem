@@ -1,0 +1,226 @@
+/* Login and registration page styles for MovieGyan */
+
+.auth-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 15%, rgba(242, 184, 75, 0.12), transparent 32%),
+    radial-gradient(circle at 90% 80%, rgba(122, 112, 255, 0.1), transparent 34%),
+    var(--mg-bg);
+}
+
+.auth-main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+}
+
+.auth-card {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  width: 100%;
+  max-width: 980px;
+  overflow: hidden;
+  border: 1px solid var(--mg-border);
+  border-radius: 26px;
+  background: var(--mg-surface);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+}
+
+.auth-card-wide {
+  max-width: 1080px;
+  grid-template-columns: 0.78fr 1.22fr;
+}
+
+.auth-visual {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 520px;
+  overflow: hidden;
+}
+
+.auth-visual-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.auth-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 9, 14, 0.1) 0%, rgba(7, 9, 14, 0.5) 48%, rgba(7, 9, 14, 0.95) 100%);
+}
+
+.auth-visual-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 34px 30px;
+}
+
+.auth-visual-content h2 {
+  margin-bottom: 10px;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  color: #ffffff;
+}
+
+.auth-visual-content p {
+  margin: 0;
+  color: #d6d2c8;
+  font-size: 0.92rem;
+}
+
+.auth-panel {
+  display: flex;
+  align-items: center;
+  padding: 40px 38px;
+}
+
+.auth-panel-inner {
+  width: 100%;
+}
+
+.auth-panel h1 {
+  margin-bottom: 8px;
+  font-size: clamp(1.75rem, 3vw, 2.15rem);
+}
+
+.auth-subtitle {
+  margin-bottom: 26px;
+  color: var(--mg-muted);
+  font-size: 0.95rem;
+}
+
+.auth-field {
+  margin-bottom: 14px;
+}
+
+.auth-field-full {
+  grid-column: 1 / -1;
+}
+
+.auth-label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--mg-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.auth-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 18px;
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap .mg-input {
+  padding-right: 74px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--mg-gold);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background 0.2s ease;
+}
+
+.password-toggle:hover {
+  background: rgba(242, 184, 75, 0.12);
+}
+
+.field-msg {
+  display: block;
+  margin-top: 5px;
+  color: var(--mg-danger);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.auth-submit {
+  width: 100%;
+  margin-top: 6px;
+  padding: 13px 24px;
+}
+
+.auth-message {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.auth-switch {
+  margin: 22px 0 0;
+  color: var(--mg-muted);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.auth-switch a {
+  color: var(--mg-gold);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .auth-card,
+  .auth-card-wide {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+
+  .auth-visual {
+    display: none;
+  }
+
+  .auth-panel {
+    padding: 34px 28px;
+  }
+}
+
+@media (max-width: 576px) {
+  .auth-main {
+    padding: 28px 14px;
+  }
+
+  .auth-card,
+  .auth-card-wide {
+    border-radius: 20px;
+  }
+
+  .auth-panel {
+    padding: 28px 20px;
+  }
+
+  .auth-form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .auth-field-full {
+    grid-column: auto;
+  }
+}

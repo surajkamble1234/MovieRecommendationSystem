@@ -142,13 +142,19 @@ function setInputStyle(input, isValid) {
   }
 }
 document.forms["frm"].onsubmit = function () {
-  let isFormValid =
-    validuse() &&
-    validpass() &&
-    validConfirmPassword() &&
-    validEmail() &&
-    validContact() &&
-    validCity();
+  let isUsernameValid = validuse();
+  let isPasswordValid = validpass();
+  let isConfirmPasswordValid = validConfirmPassword();
+  let isEmailValid = validEmail();
+  let isContactValid = validContact();
+  let isCityValid = validCity();
 
-
+  return (
+    isUsernameValid &&
+    isPasswordValid &&
+    isConfirmPasswordValid &&
+    isEmailValid &&
+    isContactValid &&
+    isCityValid
+  );
 };

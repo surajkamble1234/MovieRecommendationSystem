@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Original South Cinema sun, palms and film strip illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#07161a"/>
+      <stop offset="0.55" stop-color="#0f3a3a"/>
+      <stop offset="1" stop-color="#5a3d18"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffdf9e"/>
+      <stop offset="0.55" stop-color="#f2b84b"/>
+      <stop offset="1" stop-color="#f2b84b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="430" cy="335" r="255" fill="url(#sun)" opacity="0.55"/>
+  <circle cx="430" cy="335" r="128" fill="#f7c66b" opacity="0.9"/>
+  <g opacity="0.35" stroke="#f2b84b" stroke-width="3">
+    <path d="M430 150V60"/>
+    <path d="M430 520V430"/>
+    <path d="M245 335H130"/>
+    <path d="M615 335H730"/>
+    <path d="M300 205L220 125"/>
+    <path d="M560 205L640 125"/>
+    <path d="M300 465L220 500"/>
+    <path d="M560 465L640 500"/>
+  </g>
+  <g fill="#061214" opacity="0.95">
+    <path d="M0 430c80-22 150-10 220 8 70 18 130 14 190-2 60-16 130-24 210-6 60 14 120 16 180 2v68H0z"/>
+    <path d="M110 470c6-90 2-170 20-245 6-25 14-45 24-62-2 30 4 58 18 82 26 44 34 132 44 225z"/>
+    <path d="M152 250c-40-55-90-80-150-84 50 18 88 46 118 96z"/>
+    <path d="M160 224c34-48 78-76 140-88-46 26-80 56-108 98z"/>
+    <path d="M660 470c8-76 4-140 20-205 6-22 14-40 22-54-2 26 4 50 16 72 22 38 28 112 38 187z"/>
+    <path d="M700 280c-36-46-80-68-132-72 44 16 78 40 104 82z"/>
+    <path d="M708 258c30-42 68-66 122-78-40 22-70 48-94 86z"/>
+  </g>
+  <g fill="#0a1414" stroke="#f2b84b" stroke-width="4">
+    <rect x="46" y="180" width="112" height="64" rx="8" transform="rotate(-8 46 180)"/>
+    <rect x="642" y="120" width="112" height="64" rx="8" transform="rotate(7 642 120)"/>
+  </g>
+  <g fill="#f2b84b" opacity="0.75">
+    <circle cx="102" cy="212" r="18"/>
+    <circle cx="698" cy="152" r="18"/>
+  </g>
+  <g opacity="0.2" fill="#f2b84b">
+    <rect x="0" y="22" width="800" height="6"/>
+    <rect x="0" y="472" width="800" height="6"/>
+  </g>
+</svg>

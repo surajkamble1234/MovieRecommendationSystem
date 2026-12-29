@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Original Hollywood clapperboard and star illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c111d"/>
+      <stop offset="0.6" stop-color="#182036"/>
+      <stop offset="1" stop-color="#3a2a17"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f2b84b" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#f2b84b" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="board"><rect x="0" y="96" width="300" height="176" rx="12"/></clipPath>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="610" cy="110" r="230" fill="url(#glow)"/>
+  <circle cx="140" cy="430" r="220" fill="url(#glow)" opacity="0.45"/>
+  <g opacity="0.22" fill="#f2b84b">
+    <rect x="0" y="22" width="800" height="6"/>
+    <rect x="0" y="472" width="800" height="6"/>
+    <rect x="46" y="12" width="22" height="10" rx="2"/>
+    <rect x="92" y="12" width="22" height="10" rx="2"/>
+    <rect x="138" y="12" width="22" height="10" rx="2"/>
+    <rect x="184" y="12" width="22" height="10" rx="2"/>
+    <rect x="230" y="12" width="22" height="10" rx="2"/>
+    <rect x="276" y="12" width="22" height="10" rx="2"/>
+    <rect x="322" y="12" width="22" height="10" rx="2"/>
+    <rect x="368" y="12" width="22" height="10" rx="2"/>
+    <rect x="414" y="12" width="22" height="10" rx="2"/>
+    <rect x="460" y="12" width="22" height="10" rx="2"/>
+    <rect x="506" y="12" width="22" height="10" rx="2"/>
+    <rect x="552" y="12" width="22" height="10" rx="2"/>
+    <rect x="598" y="12" width="22" height="10" rx="2"/>
+    <rect x="644" y="12" width="22" height="10" rx="2"/>
+    <rect x="690" y="12" width="22" height="10" rx="2"/>
+    <rect x="736" y="12" width="22" height="10" rx="2"/>
+  </g>
+  <g transform="translate(250 150) rotate(-8)">
+    <rect x="0" y="96" width="300" height="176" rx="12" fill="#101624" stroke="#f2b84b" stroke-width="4"/>
+    <rect x="-12" y="44" width="324" height="54" rx="10" fill="#1c2538" stroke="#f2b84b" stroke-width="4"/>
+    <g clip-path="url(#board)" opacity="0.9">
+      <path d="M10 132L52 96H100L58 132z" fill="#f2b84b"/>
+      <path d="M120 132L162 96h48l-42 36z" fill="#f2b84b"/>
+      <path d="M230 132L272 96h38l-42 36z" fill="#f2b84b"/>
+      <path d="M30 230L72 194h48l-42 36z" fill="#f2b84b" opacity="0.35"/>
+      <path d="M140 230L182 194h48l-42 36z" fill="#f2b84b" opacity="0.35"/>
+      <path d="M250 230L292 194h18l-42 36z" fill="#f2b84b" opacity="0.35"/>
+    </g>
+    <rect x="30" y="158" width="240" height="10" rx="5" fill="#f2b84b" opacity="0.45"/>
+    <rect x="30" y="182" width="170" height="10" rx="5" fill="#ffffff" opacity="0.14"/>
+    <rect x="30" y="206" width="205" height="10" rx="5" fill="#ffffff" opacity="0.14"/>
+  </g>
+  <g transform="translate(600 255)">
+    <path d="M0-62l20 42 46 6-34 32 8 46L0 40-40 64l8-46-34-32 46-6z" fill="#f2b84b" opacity="0.95"/>
+    <path d="M0-38l12 26 28 4-20 20 5 28L0 27-25 40l5-28-20-20 28-4z" fill="#ffe4a6" opacity="0.55"/>
+  </g>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Cinema fight night scene with dramatic spotlights">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b0808"/>
+      <stop offset="0.55" stop-color="#2a0d0d"/>
+      <stop offset="1" stop-color="#120a0a"/>
+    </linearGradient>
+    <linearGradient id="spot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe0a0" stop-opacity="0.72"/>
+      <stop offset="0.7" stop-color="#f2b84b" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#f2b84b" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="ring" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f2b84b" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#f2b84b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <ellipse cx="800" cy="600" rx="650" ry="260" fill="url(#ring)"/>
+  <g filter="url(#blur)">
+    <path d="M180 0L480 0 790 690 610 690z" fill="url(#spot)"/>
+    <path d="M1420 0L1120 0 810 690 990 690z" fill="url(#spot)"/>
+    <path d="M620 0L680 0 810 690 770 690z" fill="url(#spot)" opacity="0.4"/>
+  </g>
+  <g fill="#0a0808">
+    <path d="M0 720h1600v180H0z"/>
+  </g>
+  <ellipse cx="800" cy="720" rx="430" ry="105" fill="#171010" stroke="#f2b84b" stroke-width="5" opacity="0.85"/>
+  <ellipse cx="800" cy="720" rx="380" ry="84" fill="#090707" opacity="0.7"/>
+  <g stroke="#d9d3c4" stroke-width="8" opacity="0.75">
+    <line x1="380" y1="560" x2="1220" y2="560"/>
+    <line x1="350" y1="625" x2="1250" y2="625"/>
+    <line x1="320" y1="700" x2="1280" y2="700"/>
+  </g>
+  <g fill="#0a0808">
+    <rect x="290" y="440" width="38" height="360" rx="8"/>
+    <rect x="1272" y="440" width="38" height="360" rx="8"/>
+    <rect x="282" y="430" width="54" height="24" rx="8"/>
+    <rect x="1264" y="430" width="54" height="24" rx="8"/>
+  </g>
+  <g fill="#f2b84b" opacity="0.9">
+    <circle cx="800" cy="365" r="12"/>
+    <circle cx="700" cy="310" r="5" opacity="0.6"/>
+    <circle cx="910" cy="300" r="7" opacity="0.6"/>
+    <circle cx="1080" cy="390" r="4" opacity="0.45"/>
+    <circle cx="510" cy="390" r="4" opacity="0.45"/>
+  </g>
+  <g fill="#f2b84b" opacity="0.12">
+    <rect x="0" y="0" width="1600" height="14"/>
+    <rect x="0" y="886" width="1600" height="14"/>
+  </g>
+</svg>

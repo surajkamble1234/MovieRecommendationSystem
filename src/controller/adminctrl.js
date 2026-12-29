@@ -430,20 +430,20 @@ exports.smartsearch = async (req, res) => {
         const response = await axios.get(url);
         const movies = response.data.results || [];
 
-        res.render("smartsearch", { movies, errorMsg: movies.length === 0 ? "No recommendations found." : "" });
+        res.render("smartsearch", { movies: movies, query: "", errorMsg: movies.length === 0 ? "No recommendations found." : "" });
     } catch (error) {
         console.error("Error fetching movie recommendations:", error.message);
-        res.render("smartsearch", { movies: [], errorMsg: "Failed to fetch movie recommendations. Try again later!" });
+        res.render("smartsearch", { movies: [], query: "", errorMsg: "Failed to fetch movie recommendations. Try again later!" });
     }
 };
 
 exports.searchMovies = async (req, res) => {
+    const query = req.query.q || ""; // Get search query from user input
     try {
-        const query = req.query.q; // Get search query from user input
         const apiKey = process.env.TMDB_API_KEY;
 
         if (!query) {
-            return res.render("smartsearch", { movies: [], errorMsg: "Please enter a movie name or genre." });
+            return res.render("smartsearch", { movies: [], query: "", errorMsg: "Please enter a movie name or genre." });
         }
 
         const url = `https://api.themoviedb.org/3/search/movie?api_key=${apiKey}&query=${encodeURIComponent(query)}&language=en-US&page=1`;
@@ -451,10 +451,10 @@ exports.searchMovies = async (req, res) => {
         const response = await axios.get(url);
         const movies = response.data.results || [];
 
-        res.render("smartsearch", { movies, errorMsg: movies.length === 0 ? "No movies found. Try another search!" : "" });
+        res.render("smartsearch", { movies: movies, query: query, errorMsg: movies.length === 0 ? "No movies found. Try another search!" : "" });
     } catch (error) {
         console.error("Error fetching movies:", error.message);
-        res.render("smartsearch", { movies: [], errorMsg: "Failed to fetch movie recommendations. Please try again later." });
+        res.render("smartsearch", { movies: [], query: query, errorMsg: "Failed to fetch movie recommendations. Please try again later." });
     }
 };
 

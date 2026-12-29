@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Cinematic cosmic scene with a glowing planet and light rays">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#090b18"/>
+      <stop offset="0.5" stop-color="#1a1845"/>
+      <stop offset="1" stop-color="#0d1c30"/>
+    </linearGradient>
+    <radialGradient id="planet" cx="0.35" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#ffe3a3"/>
+      <stop offset="0.3" stop-color="#f2b84b"/>
+      <stop offset="0.7" stop-color="#a24f7a"/>
+      <stop offset="1" stop-color="#2a1e54"/>
+    </radialGradient>
+    <linearGradient id="ray" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f2b84b" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#f2b84b" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#7a70ff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="26"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <g opacity="0.7" fill="#ffffff">
+    <circle cx="120" cy="120" r="2"/>
+    <circle cx="260" cy="210" r="1.5"/>
+    <circle cx="390" cy="90" r="2"/>
+    <circle cx="530" cy="180" r="1.2"/>
+    <circle cx="690" cy="70" r="2"/>
+    <circle cx="860" cy="140" r="1.6"/>
+    <circle cx="1020" cy="60" r="2"/>
+    <circle cx="1210" cy="170" r="1.4"/>
+    <circle cx="1380" cy="90" r="2.2"/>
+    <circle cx="1500" cy="230" r="1.5"/>
+    <circle cx="1470" cy="420" r="1.8"/>
+    <circle cx="170" cy="360" r="1.5"/>
+    <circle cx="90" cy="520" r="2"/>
+    <circle cx="320" cy="470" r="1.2"/>
+    <circle cx="760" cy="250" r="1.2"/>
+    <circle cx="1120" cy="300" r="1.8"/>
+  </g>
+  <g opacity="0.55" filter="url(#glow)">
+    <ellipse cx="1080" cy="400" rx="520" ry="170" fill="#5e4bff"/>
+    <ellipse cx="1080" cy="400" rx="420" ry="120" fill="#f2b84b"/>
+  </g>
+  <ellipse cx="1080" cy="400" rx="560" ry="150" fill="none" stroke="#8d86ff" stroke-width="10" opacity="0.45" transform="rotate(-18 1080 400)"/>
+  <ellipse cx="1080" cy="400" rx="700" ry="190" fill="none" stroke="#f2b84b" stroke-width="4" opacity="0.35" transform="rotate(-18 1080 400)"/>
+  <circle cx="1080" cy="400" r="250" fill="url(#planet)"/>
+  <path d="M870 330c110-70 270-90 420-45 50 15 95 40 130 70-70 90-190 155-330 155-120 0-225-55-295-135 22-18 47-33 75-45z" fill="#0b0d1c" opacity="0.22"/>
+  <g opacity="0.45">
+    <path d="M0 610L410 500h58L130 900H0z" fill="url(#ray)"/>
+    <path d="M420 900L780 470h40L1040 900z" fill="url(#ray)"/>
+    <path d="M980 900L1240 520h52L1600 820V900z" fill="url(#ray)"/>
+  </g>
+  <g fill="#080a16">
+    <path d="M0 760h160v-58h58v30h86v-92h64v64h96v-36h70v98h102v-66h86v44h110v-82h72v104h96v-42h92v70h130v-100h74v116h84v-50h100v128H0z"/>
+  </g>
+  <path d="M0 790H1600V900H0z" fill="#06070f"/>
+  <g opacity="0.25" stroke="#f2b84b" stroke-width="3">
+    <line x1="0" y1="798" x2="1600" y2="798"/>
+  </g>
+</svg>
