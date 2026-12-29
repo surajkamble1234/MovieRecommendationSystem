@@ -1,163 +1,174 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Movie Ratings</title>
-
-  <!-- Bootstrap & Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
-
-  <style>
-    body {
-      overflow-x: hidden;
-      background-color: #f8f9fa;
-    }
-
-    /* 🎬 Sidebar Styling */
-    .sidebar {
-      min-height: 100vh;
-      background: linear-gradient(180deg, #000000 0%, #1a1a1a 100%);
-      color: #fff;
-      padding-top: 20px;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      border-right: 2px solid #d63384;
-    }
-
-    .sidebar h4 {
-      font-size: 24px;
-      font-weight: bold;
-      margin-bottom: 20px;
-      color: #ffc107;
-      text-shadow: 1px 1px 3px rgba(255, 193, 7, 0.5);
-    }
-
-    .sidebar .nav-link {
-      color: #ffffff;
-      font-size: 16px;
-      margin-bottom: 10px;
-      transition: background 0.3s ease, transform 0.2s ease;
-      border-radius: 8px;
-    }
-
-    .sidebar .nav-link:hover {
-      background-color: #343a40;
-      transform: scale(1.03);
-    }
-
-    .sidebar .nav-link.active {
-      background-color: black;
-      color: #fff;
-      font-weight: bold;
-      box-shadow: 0 0 10px black;
-    }
-
-    .navbar-brand {
-      color: #fff;
-    }
-
-    .content-container {
-      max-width: 1000px;
-      margin: auto;
-      background: #fff;
-      padding: 30px;
-      border-radius: 12px;
-      box-shadow: 0 0 15px rgba(0,0,0,0.1);
-    }
-
-    .content-title {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reviews & Ratings | MovieGyan</title>
+  <meta name="description" content="Review and monitor movie ratings and feedback submitted by MovieGyan users.">
+  <link rel="stylesheet" href="/moviegyan.css">
+  <link rel="stylesheet" href="/admin.css">
 </head>
-<body>
 
-  <!-- ✅ Navbar (Mobile) -->
-  <nav class="navbar navbar-dark bg-dark d-md-none">
-    <div class="container-fluid">
-      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasSidebar">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <span class="navbar-brand">Movies Dashboard</span>
-    </div>
-  </nav>
+<body class="admin-page">
+  <%
+    const reviewList = Array.isArray(viewrate) ? viewrate : [];
+    const hasValue = (value) => value !== null && value !== undefined && String(value).trim() !== "";
+    const displayValue = (value) => hasValue(value) ? value : "—";
+  %>
 
-  <div class="container-fluid">
-    <div class="row">
-      <!-- ✅ Sidebar -->
-      <nav id="offcanvasSidebar" class="col-md-2 col-lg-2 d-md-block sidebar offcanvas-md offcanvas-start text-white p-3">
-        <h4 class="text-center">🎬 Movie Admin</h4>
-        <hr />
-        <ul class="nav flex-column">
-          <li class="nav-item">
-            <a href="/" class="nav-link active" data-section="dashboardSection">
-              <i class="bi bi-speedometer2 me-2"></i> Dashboard
-            </a>
-          </li>
-          
-          <li class="nav-item">
-            <a class="nav-link" href="/moviee" data-section="categorySection">
-              <i class="bi bi-camera-reels me-2"></i> Add Movies
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/viewmovie" data-section="moviesSection">
-              <i class="bi bi-film me-2"></i> All Movies
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/reviewmovie" data-section="reviewsSection">
-              <i class="bi bi-chat-dots me-2"></i> Reviews
-            </a>
-          </li>
-        </ul>
+  <a class="admin-skip-link" href="#main-content">Skip to content</a>
+
+  <header class="admin-mobile-bar">
+    <a class="admin-brand" href="/useradminview">
+      <img src="/img/moviegyan.png" alt="MovieGyan logo" class="admin-brand-logo">
+      <span>Movie<span class="admin-brand-accent">Gyan</span></span>
+    </a>
+    <button type="button" class="admin-menu-toggle" aria-label="Open admin navigation" aria-controls="adminSidebar" aria-expanded="false" data-admin-menu-toggle>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+  </header>
+
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin navigation">
+      <div class="admin-sidebar-head">
+        <a class="admin-brand" href="/useradminview">
+          <img src="/img/moviegyan.png" alt="MovieGyan logo" class="admin-brand-logo">
+          <span>Movie<span class="admin-brand-accent">Gyan</span></span>
+        </a>
+        <button type="button" class="admin-sidebar-close" aria-label="Close admin navigation" data-admin-menu-close>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <p class="admin-sidebar-eyebrow">Admin Panel</p>
+
+      <nav class="admin-nav" aria-label="Admin sections">
+        <a href="/useradminview" class="admin-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          Dashboard
+        </a>
+        <a href="/moviee" class="admin-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"></path>
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+          </svg>
+          Add Movies
+        </a>
+        <a href="/viewmovie" class="admin-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <path d="M7 4v16M17 4v16M3 9h4M17 9h4M3 15h4M17 15h4"></path>
+          </svg>
+          All Movies
+        </a>
+        <a href="/useradminview#users" class="admin-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          Users
+        </a>
+        <a href="/reviewmovie" class="admin-nav-link is-active" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"></path>
+            <path d="M8 9h8M8 13h5"></path>
+          </svg>
+          Reviews
+        </a>
       </nav>
 
-      <!-- ✅ Main Content -->
-      <main class="col-md-10 ms-sm-auto col-lg-10 px-md-4 pt-4">
-        <div class="content-container">
-          <h2 class="content-title">🎞️ Movie Ratings and Reviews</h2>
+      <div class="admin-sidebar-foot">
+        <strong>MovieGyan Admin</strong>
+        <span>Manage movies, users, reviews and shared recommendations from one place.</span>
+      </div>
+    </aside>
 
-          <form action="">
-            <% if(viewrate.length > 0) { %>
-              <div class="table-responsive">
-                <table class="table table-bordered table-striped table-hover">
-                  <thead class="table-dark">
-                    <tr>
-                      <th>SR.NO</th>
-                      <th>Username</th>
-                      <th>Movie Title</th>
-                      <th>Rating</th>
-                      <th>Review</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <% viewrate.forEach((item, index) => { %>
-                      <tr>
-                        <td><%= index + 1 %></td>
-                        <td><%= item.username %></td>
-                        <td><%= item.title %></td>
-                        <td><%= item.rating %></td>
-                        <td><%= item.review %></td>
-                      </tr>
-                    <% }) %>
-                  </tbody>
-                </table>
-              </div>
-            <% } else { %>
-              <div class="alert alert-warning text-center" role="alert">
-                There is no data present.
-              </div>
-            <% } %>
-          </form>
+    <div class="admin-backdrop" data-admin-backdrop aria-hidden="true"></div>
+
+    <main class="admin-main" id="main-content">
+      <section class="admin-hero admin-hero--compact" aria-labelledby="reviews-title">
+        <div class="admin-hero-copy">
+          <span class="mg-eyebrow">Administration</span>
+          <h1 id="reviews-title">Reviews &amp; Ratings</h1>
+          <p>
+            See what viewers are saying and keep track of movie ratings across MovieGyan.
+          </p>
         </div>
-      </main>
-    </div>
+        <div class="admin-hero-emblem" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"></path>
+            <path d="m9 9 1 2 2 .3-1.5 1.4.4 2.1L9 13.7 7.1 14.8l.4-2.1L6 11.3 8 11z"></path>
+            <path d="M14 9h3M14 13h2"></path>
+          </svg>
+        </div>
+      </section>
+
+      <section class="admin-panel admin-reviews-panel" aria-labelledby="reviews-table-title">
+        <div class="admin-section-head">
+          <div>
+            <span class="mg-eyebrow">User Feedback</span>
+            <h2 id="reviews-table-title">All reviews</h2>
+          </div>
+          <span class="admin-count-badge"><%= reviewList.length %> total</span>
+        </div>
+
+        <div class="admin-table-wrap admin-reviews-table-wrap">
+          <table class="admin-table admin-reviews-table">
+            <thead>
+              <tr>
+                <th>SR.NO</th>
+                <th>Username</th>
+                <th>Movie Title</th>
+                <th>Rating</th>
+                <th>Review</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (reviewList.length > 0) {
+                reviewList.forEach((item, index) => {
+                  const reviewItem = item && typeof item === "object" ? item : {};
+              %>
+                <tr>
+                  <td class="admin-cell-num"><%= index + 1 %></td>
+                  <td class="admin-cell-title"><%= displayValue(reviewItem.username) %></td>
+                  <td class="admin-cell-title"><%= displayValue(reviewItem.title) %></td>
+                  <td class="admin-cell-nowrap"><span class="admin-rating-badge"><%= displayValue(reviewItem.rating) %></span></td>
+                  <td class="admin-review-cell"><div class="admin-review-text"><%= displayValue(reviewItem.review) %></div></td>
+                </tr>
+              <% });
+              } else { %>
+                <tr class="admin-empty-row">
+                  <td colspan="5">
+                    <div class="admin-table-empty">
+                      <p class="admin-table-empty-title">No reviews available</p>
+                      <p class="admin-table-empty-text">There are no movie ratings or reviews to display yet.</p>
+                    </div>
+                  </td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
   </div>
 
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <footer class="admin-footer">
+    <p>&copy; MovieGyan &middot; Designed by Suraj Kamble</p>
+  </footer>
+
+  <script src="/admin.js"></script>
 </body>
+
 </html>

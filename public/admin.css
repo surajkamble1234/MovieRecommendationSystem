@@ -1173,3 +1173,62 @@
     min-width: 1320px;
   }
 }
+
+/* Reviews */
+.admin-reviews-panel {
+  margin-top: 0;
+}
+
+.admin-reviews-table-wrap {
+  border-color: rgba(242, 184, 75, 0.14);
+}
+
+.admin-reviews-table {
+  min-width: 760px;
+}
+
+.admin-reviews-table th,
+.admin-reviews-table td {
+  vertical-align: top;
+}
+
+.admin-reviews-table .admin-cell-num,
+.admin-reviews-table .admin-cell-nowrap {
+  vertical-align: middle;
+}
+
+.admin-review-cell {
+  min-width: 280px;
+}
+
+.admin-review-text {
+  color: #d5d1c8;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.admin-rating-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 5px 10px;
+  border: 1px solid rgba(242, 184, 75, 0.32);
+  border-radius: 999px;
+  background: rgba(242, 184, 75, 0.1);
+  color: var(--mg-gold);
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .admin-reviews-table {
+    min-width: 680px;
+  }
+
+  .admin-review-cell {
+    min-width: 240px;
+  }
+}
