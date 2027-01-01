@@ -1,0 +1,290 @@
+/* MovieGyan error page styles (scoped to .error-page) */
+
+.error-page {
+  --err-navy: #101D36;
+  --err-navy-deep: #0A1426;
+  --err-surface: #162746;
+  --err-blue: #3563F5;
+  --err-blue-soft: #7FA2FF;
+  --err-mint: #20B89A;
+  --err-mint-soft: #66E3C8;
+  --err-text: #FFFFFF;
+  --err-muted: #A9B7D0;
+  --err-border: rgba(127, 162, 255, 0.2);
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  color: var(--err-text);
+  font-family: var(--mg-font);
+  background:
+    radial-gradient(60% 55% at 12% 8%, rgba(53, 99, 245, 0.28), transparent 62%),
+    radial-gradient(45% 45% at 88% 88%, rgba(32, 184, 154, 0.2), transparent 65%),
+    linear-gradient(180deg, #0B1730 0%, var(--err-navy) 46%, #0C1830 100%);
+}
+
+.error-skip-link {
+  position: absolute;
+  top: -48px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--err-blue);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.error-skip-link:focus {
+  top: 12px;
+}
+
+.error-page a:focus-visible,
+.error-page button:focus-visible {
+  outline: 3px solid rgba(53, 99, 245, 0.7);
+  outline-offset: 3px;
+}
+
+/* Navbar */
+.error-page .mg-navbar {
+  background: rgba(10, 20, 38, 0.88);
+  border-bottom: 1px solid rgba(53, 99, 245, 0.24);
+}
+
+.error-page .mg-brand {
+  color: var(--err-text);
+}
+
+.error-page .mg-brand:hover {
+  color: var(--err-text);
+}
+
+.error-page .mg-brand-logo {
+  border-color: rgba(53, 99, 245, 0.75);
+  background: var(--err-navy-deep);
+}
+
+.error-page .mg-brand-accent {
+  color: var(--err-mint);
+}
+
+.error-page .mg-nav-link {
+  color: var(--err-muted);
+}
+
+.error-page .mg-nav-link:hover,
+.error-page .mg-nav-link:focus {
+  color: var(--err-text);
+  background: rgba(53, 99, 245, 0.18);
+}
+
+/* Main card */
+.error-main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 20px;
+}
+
+.error-card {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  padding: 48px 44px 44px;
+  overflow: hidden;
+  border: 1px solid var(--err-border);
+  border-radius: 26px;
+  background: linear-gradient(180deg, rgba(22, 39, 70, 0.94) 0%, rgba(16, 29, 54, 0.97) 100%);
+  box-shadow:
+    0 30px 80px rgba(2, 8, 23, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  text-align: center;
+}
+
+.error-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--err-blue), var(--err-mint));
+}
+
+.error-card-glow {
+  position: absolute;
+  top: -140px;
+  left: 50%;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(53, 99, 245, 0.35) 0%, rgba(32, 184, 154, 0.12) 45%, transparent 70%);
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.error-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 22px;
+  border: 1px solid rgba(127, 162, 255, 0.35);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, rgba(53, 99, 245, 0.35), rgba(53, 99, 245, 0.08) 62%, rgba(32, 184, 154, 0.06));
+  box-shadow: 0 0 40px rgba(53, 99, 245, 0.32);
+}
+
+.error-icon svg {
+  display: block;
+  width: 56px;
+  height: 56px;
+}
+
+.error-code {
+  position: relative;
+  margin: 0 0 8px;
+  color: var(--err-blue-soft);
+  font-size: clamp(4rem, 11vw, 6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  background: linear-gradient(180deg, #FFFFFF 0%, #9DB8FF 52%, var(--err-blue) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.error-card h1 {
+  position: relative;
+  margin: 0 0 12px;
+  color: var(--err-text);
+  font-size: clamp(1.65rem, 4vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.error-message {
+  position: relative;
+  max-width: 46ch;
+  margin: 0 auto 30px;
+  color: var(--err-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.error-actions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.error-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 170px;
+  padding: 13px 24px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.error-btn-primary {
+  background: linear-gradient(135deg, var(--err-blue), #2A4FD1);
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(53, 99, 245, 0.35);
+}
+
+.error-btn-primary:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(53, 99, 245, 0.46);
+}
+
+.error-btn-secondary {
+  background: rgba(32, 184, 154, 0.08);
+  border-color: rgba(32, 184, 154, 0.45);
+  color: var(--err-mint);
+}
+
+.error-btn-secondary:hover {
+  background: rgba(32, 184, 154, 0.16);
+  border-color: rgba(32, 184, 154, 0.75);
+  color: var(--err-mint-soft);
+  transform: translateY(-2px);
+}
+
+/* Footer */
+.error-footer {
+  padding: 22px 20px 28px;
+  color: var(--err-muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.error-footer p {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .error-main {
+    padding: 36px 16px;
+  }
+
+  .error-card {
+    padding: 36px 22px 32px;
+    border-radius: 22px;
+  }
+
+  .error-icon {
+    width: 88px;
+    height: 88px;
+    margin-bottom: 18px;
+  }
+
+  .error-icon svg {
+    width: 46px;
+    height: 46px;
+  }
+
+  .error-actions {
+    flex-direction: column;
+  }
+
+  .error-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .error-skip-link,
+  .error-btn {
+    transition: none;
+  }
+
+  .error-btn-primary:hover,
+  .error-btn-secondary:hover {
+    transform: none;
+  }
+}

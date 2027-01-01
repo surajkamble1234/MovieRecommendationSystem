@@ -1,11 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Something Went Wrong | MovieGyan</title>
+  <meta name="description" content="Something went wrong while loading this MovieGyan page. Try again or return home.">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="/moviegyan.css">
+  <link rel="stylesheet" href="/error.css">
 </head>
-<body>
-    <h2>something problem is there</h2>
+
+<body class="error-page">
+  <a class="error-skip-link" href="#main-content">Skip to content</a>
+
+  <header class="mg-navbar">
+    <div class="mg-navbar-inner">
+      <a class="mg-brand" href="/">
+        <img src="/img/moviegyan.png" alt="MovieGyan logo" class="mg-brand-logo">
+        <span>Movie<span class="mg-brand-accent">Gyan</span></span>
+      </a>
+      <nav class="mg-nav-links" aria-label="Main navigation">
+        <a href="/" class="mg-nav-link">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="error-main" id="main-content">
+    <section class="error-card" aria-labelledby="error-title">
+      <span class="error-card-glow" aria-hidden="true"></span>
+
+      <div class="error-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" focusable="false">
+          <defs>
+            <linearGradient id="mgErrorBlue" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#7FA2FF"></stop>
+              <stop offset="1" stop-color="#3563F5"></stop>
+            </linearGradient>
+            <linearGradient id="mgErrorMint" x1="18" y1="34" x2="50" y2="58" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#20B89A"></stop>
+              <stop offset="1" stop-color="#66E3C8"></stop>
+            </linearGradient>
+          </defs>
+          <rect x="7" y="14" width="50" height="38" rx="7" stroke="url(#mgErrorBlue)" stroke-width="2.6" fill="rgba(53, 99, 245, 0.1)"></rect>
+          <path d="M7 24h50" stroke="url(#mgErrorBlue)" stroke-width="2.4" opacity="0.9"></path>
+          <path d="M18 14v10M32 14v10M46 14v10" stroke="url(#mgErrorBlue)" stroke-width="2.4"></path>
+          <circle cx="32" cy="40" r="9" stroke="url(#mgErrorMint)" stroke-width="2.6" fill="rgba(32, 184, 154, 0.12)"></circle>
+          <path d="M32 35.5v5.5" stroke="url(#mgErrorMint)" stroke-width="2.8" stroke-linecap="round"></path>
+          <circle cx="32" cy="45.2" r="1.6" fill="#66E3C8"></circle>
+        </svg>
+      </div>
+
+      <p class="error-code">500</p>
+      <h1 id="error-title">Something Went Wrong</h1>
+      <p class="error-message">
+        We hit a snag while loading this page. Please try again in a moment, or head back home to keep exploring movies.
+      </p>
+
+      <div class="error-actions">
+        <a href="/" class="error-btn error-btn-primary">Back to Home</a>
+        <button type="button" class="error-btn error-btn-secondary" onclick="window.location.reload()">Try Again</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="error-footer">
+    <p>&copy; MovieGyan &middot; All rights reserved.</p>
+  </footer>
 </body>
+
 </html>
