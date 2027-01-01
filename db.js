@@ -23,10 +23,17 @@ if(process.env.DB_SSL==="true"){
   };
 }
 
-let conn=mysql.createConnection(dbConfig);
+let conn=mysql.createPool({
+  ...dbConfig,
+  waitForConnections:true,
+  connectionLimit:10,
+  queueLimit:0,
+  enableKeepAlive:true,
+  keepAliveInitialDelay:10000
+});
 
 if(process.env.MOVIEGYAN_SKIP_DB_CONNECT!=="true"){
-  conn.connect((err)=>{
+  conn.query("select 1",(err)=>{
     if(err){
       console.log("some problem :"+err);
     }else{

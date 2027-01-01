@@ -99,6 +99,7 @@ exports.userregister=((req,res)=>{
    result.then((r)=>{
     res.render("userlogin.ejs",{msg:"Registration successful! You can now log in."});
    }).catch((err)=>{
+    console.error("User registration failed:", err);
     res.render("usersignup.ejs",{msg:"data not store successfully..."});
 
    });
@@ -124,7 +125,8 @@ exports.validuserdata=((req,res)=>{
       res.render("userlogin.ejs",{msg:" invalid username and password "})
    }
   }).catch((err)=>{
-      res.render("error.ejs");
+      console.error("User login failed:", err);
+      res.status(500).render("error.ejs");
   }); 
 });
 
@@ -154,7 +156,8 @@ exports.updateuser=((req,res)=>{
    res.render("updateuser.ejs",{userupda:userupdatedata});
 
    }).catch((err)=>{
-   res.render("updateuser.ejs",{userupda:userupdatedata});
+   console.error("Update user lookup failed:", err);
+   res.status(500).render("updateuser.ejs",{userupda:[]});
   
    });
 });
@@ -197,7 +200,8 @@ exports.validadmin=((req,res)=>{
          res.render("adminlogin.ejs",{msg:"invalid username and password"});
       }
     }).catch((err)=>{
-         res.render("error.ejs");
+         console.error("Admin login failed:", err);
+         res.status(500).render("error.ejs");
     });
 });
 
@@ -243,7 +247,8 @@ exports.updateadmin=((req,res)=>{
    res.render("updateadmin.ejs",{userupda:userupdatedata});
 
    }).catch((err)=>{
-   res.render("updateadmin.ejs",{userupda:userupdatedata});
+   console.error("Update admin lookup failed:", err);
+   res.status(500).render("updateadmin.ejs",{userupda:[]});
   
    });
 });
@@ -292,7 +297,8 @@ exports.viewmovie=((req,res)=>{
   viewmovie.then((viewmo)=>{
     res.render("viewmovie.ejs",{viewm:viewmo});
   }).catch((err)=>{
-    res.render("viewmovie.ejs",{viewm:viewmo});
+    console.error("Admin movie library lookup failed:", err);
+    res.status(500).render("viewmovie.ejs",{viewm:[]});
   });
 });
 
@@ -325,10 +331,12 @@ exports.deletemovies=((req,res)=>{
         viewmovie.then((viewmo)=>{
         res.render("viewmovie.ejs",{viewm:viewmo});
         }).catch((err)=>{
-        res.render("viewmovie.ejs",{viewm:viewmo});
+        console.error("Movie library lookup after delete failed:", err);
+        res.status(500).render("viewmovie.ejs",{viewm:[]});
         });
         }).catch((err)=>{
-         console.log(err)
+         console.error("Movie delete failed:", err);
+         res.status(500).render("viewmovie.ejs",{viewm:[]});
         });
 });
 
@@ -338,7 +346,8 @@ exports.updatemovie=((req,res)=>{
      updateobj.then((updamove)=>{
      res.render("updatemovie.ejs",{upmove:updamove,msg:""});
      }).catch((err)=>{
-      console.log(err);
+      console.error("Update movie lookup failed:", err);
+      res.status(500).render("updatemovie.ejs",{upmove:[{}],msg:""});
      });
 
 });
@@ -351,10 +360,12 @@ exports.finalupdatemovie=((req,res)=>{
      updateobj.then((updamove)=>{
      res.render("updatemovie.ejs",{upmove:updamove,msg:"update successfully"});
      }).catch((err)=>{
-      console.log(err);
+      console.error("Movie lookup after update failed:", err);
+      res.status(500).render("updatemovie.ejs",{upmove:[req.body],msg:"update successfully"});
      });
      }).catch((err)=>{
-     res.render("updatemovie.ejs",{upmove:updamove,msg:"update not successfully"});
+     console.error("Movie update failed:", err);
+     res.status(500).render("updatemovie.ejs",{upmove:[req.body],msg:"update not successfully"});
      });
 });
 
@@ -368,29 +379,30 @@ exports.ratinguser=((req,res)=>{
           res.render("rateform.ejs",{ratemove:viewrate,uid,username,msg:""});
 
       }).catch((err)=>{
-          res.render("rateform.ejs",{ratemove:viewrate,uid,username,msg:""});
+          console.error("Rating form movie lookup failed:", err);
+          res.status(500).render("rateform.ejs",{ratemove:[],uid,username,msg:""});
       });
   
 });
 
 exports.saverating=((req,res)=>{
   let {uid,mid,rating,review}=req.body;
+  let useri=req.session.user_id;
+  let username=req.session.usernamee;
   let saverate=adminmodel.saverating(uid,mid,rating,review);
       saverate.then((savere)=>{
         let mid=req.query.mid;
         let viewmovierate=adminmodel.ratingmovie(mid);
-        let uid=req.session.user_id;
-        let username=req.session.usernamee;
       viewmovierate.then((viewrate)=>{
-          res.render("rateform.ejs",{ratemove:viewrate,uid,username,msg:"rating submit"});
+          res.render("rateform.ejs",{ratemove:viewrate,uid:useri,username,msg:"rating submit"});
 
       }).catch((err)=>{
-          res.render("rateform.ejs",{ratemove:[],uid,username,msg:"rating not submit"});
-          console.log(err)
+          console.error("Rating form movie lookup after save failed:", err);
+          res.status(500).render("rateform.ejs",{ratemove:[],uid:useri,username,msg:"rating not submit"});
       });
       }).catch((err)=>{
-         console.log(err)
-     
+         console.error("Rating save failed:", err);
+         res.status(500).render("rateform.ejs",{ratemove:[],uid:req.session.user_id,username:req.session.usernamee,msg:"rating not submit"});
       });
 
 });
@@ -400,7 +412,8 @@ exports.reviewmovie=((req,res)=>{
       reviewmove.then((ratemove)=>{
       res.render("review.ejs",{viewrate:ratemove});
       }).catch((err)=>{
-      res.render("review.ejs",{viewrate:ratemove});
+      console.error("Reviews lookup failed:", err);
+      res.status(500).render("review.ejs",{viewrate:[]});
       });
 });
 
@@ -414,30 +427,30 @@ exports.watchlist=((req,res)=>{
       watchobj.then((watch)=>{
         res.render("watchlist.ejs",{wamove:watch,id:useri,name:user,msg:""});
       }).catch((err)=>{
-          console.log(err)
-         res.render("watchlist.ejs",{wamove:watch,id:useri,name:user,msg:""});
+          console.error("Watchlist movie lookup failed:", err);
+         res.status(500).render("watchlist.ejs",{wamove:[],id:useri,name:user,msg:""});
       });
 
 });
 
 exports.savewatchlistt=((req,res)=>{
   let {uid,mid}=req.body;
+  let useri=req.session.user_id;
+  let user=req.session.usernamee;
    let savewatch=adminmodel.savewatch(uid,mid);
        savewatch.then((sawa)=>{
         
       let watchobj=adminmodel.viewmovie();
       watchobj.then((watch)=>{
-      let useri=req.session.user_id;
-      let user=req.session.usernamee;
         res.render("watchlist.ejs",{wamove:watch,id:useri,name:user,msg:"watchlist submit"});
       }).catch((err)=>{
-  
-         res.render("watchlist.ejs",{wamove:watch,id:useri,name:user,msg:"not save"});
+        console.error("Watchlist movie lookup after save failed:", err);
+         res.status(500).render("watchlist.ejs",{wamove:[],id:useri,name:user,msg:"not save"});
 
-      }).catch((err)=>{
-      
-         res.render("watchlist.ejs",{wamove:watch,id:useri,name:user,msg:"not save"});
       });
+    }).catch((err)=>{
+      console.error("Watchlist save failed:", err);
+         res.status(500).render("watchlist.ejs",{wamove:[],id:useri,name:user,msg:"not save"});
     });
 });
 
@@ -462,10 +475,12 @@ exports.deletewatchlist=((req,res)=>{
       viewwatchobj.then((viewwa)=>{
      res.render("viewuserwatch.ejs",{viewatch:viewwa});
     }).catch((err)=>{
-      console.log(err);
+      console.error("Watchlist lookup after delete failed:", err);
+      res.status(500).render("viewuserwatch.ejs",{viewatch:[],loadError:true});
     });
       }).catch((err)=>{
-        console.log(err)
+        console.error("Watchlist delete failed:", err);
+        res.status(500).render("viewuserwatch.ejs",{viewatch:[],loadError:true});
       });
 
 });
@@ -478,27 +493,29 @@ exports.addrecommend=((req,res)=>{
       let recommendusername=req.session.usernamee; 
        res.render("addrecommend.ejs",{adre:adreco,id:recommenduserid,name:recommendusername,msg:""});
       }).catch((err)=>{
-         console.log(err);
+         console.error("Recommendation form movie lookup failed:", err);
+         res.status(500).render("addrecommend.ejs",{adre:[],id:req.session.user_id,name:req.session.usernamee,msg:""});
       });
 });
 
 exports.saverecommend=((req,res)=>{
   let {uid,mid}=req.body;
+  let recommenduserid=req.session.user_id;
+  let recommendusername=req.session.usernamee;
   let saverecommobj=adminmodel.addrecommend(uid,mid);
       saverecommobj.then((recomove)=>{
        let mid=req.query.mid;
       let addrecomm=adminmodel.updatemovie(mid);
       addrecomm.then((adreco)=>{
-      let recommenduserid=req.session.user_id;
-      let recommendusername=req.session.usernamee; 
        res.render("addrecommend.ejs",{adre:adreco,id:recommenduserid,name:recommendusername,msg:"recommended"});
       }).catch((err)=>{
-        res.render("addrecommend.ejs",{adre:adreco,id:recommenduserid,name:recommendusername,msg:"not recommended"});
+        console.error("Movie lookup after recommendation failed:", err);
+        res.status(500).render("addrecommend.ejs",{adre:[],id:recommenduserid,name:recommendusername,msg:"not recommended"});
       });
 
       }).catch((err)=>{
-        console.log(err)
-        
+        console.error("Recommendation save failed:", err);
+        res.status(500).render("addrecommend.ejs",{adre:[],id:recommenduserid,name:recommendusername,msg:"not recommended"});
       });
 });
 
